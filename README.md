@@ -39,4 +39,5 @@ See [Rails Demos-n-Deets](https://rails-demos-n-deets-2023.herokuapp.com/demos/d
   - The [Yeti theme](https://bootswatch.com/yeti/) is set by default (see `app/assets/stylesheets/application.scss`).
 - **Flash Notifications**
   - Implemented as per the [Rails Demos-n-Deets](https://rails-demos-n-deets-2023.herokuapp.com/deets/flash-notifications).
+
  
