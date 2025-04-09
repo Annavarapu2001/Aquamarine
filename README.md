@@ -1,8 +1,11 @@
-# Team xxxx
+# Team AQUAMARINE 
 
 ## Team Members
 
-- xxxx
+- AKASH ANNAVARAPU
+- THANMAI MITTAPELLY
+- MANI KANTA JONNALAGADDA
+- MOHAN SAI GOLI
 
 ## How to Initialize and Run the App
 
