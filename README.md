@@ -2,7 +2,7 @@
 
 ## Team Members
 
-- AKASH ANNAVARAPU
+- AKASH ANNAVARAPU  ( nnvrapu1@memphis.edu)
 - THANMAI MITTAPELLY
 - MANI KANTA JONNALAGADDA
 - MOHAN SAI GOLI (mgoli@memphis.edu)
