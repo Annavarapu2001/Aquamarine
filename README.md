@@ -1,8 +1,8 @@
-# Team xxxx
+# Team Aquamarine
 
 ## Team Members
 
-- xxxx
+- Thanmai Mittapelly (tmttplly@memphis.edu)
 
 ## How to Initialize and Run the App
 
