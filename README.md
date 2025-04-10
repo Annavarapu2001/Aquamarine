@@ -5,7 +5,7 @@
 - AKASH ANNAVARAPU
 - THANMAI MITTAPELLY
 - MANI KANTA JONNALAGADDA
-- MOHAN SAI GOLI
+- MOHAN SAI GOLI (mgoli@memphis.edu)
 
 ## How to Initialize and Run the App
 
