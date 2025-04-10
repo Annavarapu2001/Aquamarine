@@ -1,8 +1,11 @@
-# Team xxxx
+# Team AQUAMARINE 
 
 ## Team Members
 
-- xxxx
+- AKASH ANNAVARAPU  ( nnvrapu1@memphis.edu)
+- THANMAI MITTAPELLY
+- MANI KANTA JONNALAGADDA (mjnnlgd1@memphis.edu)
+- MOHAN SAI GOLI (mgoli@memphis.edu)
 
 ## How to Initialize and Run the App
 
