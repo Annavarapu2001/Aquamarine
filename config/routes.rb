@@ -1,13 +1,18 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
-  devise_for :users
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+ # Shipping Address
+ get "/shipping_address/new", to: "shipping_addresses#new", as: "new_shipping_address"
+ post "/shipping_address", to: "shipping_addresses#create", as: "shipping_addresses"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get 'up' => 'rails/health#show', as: :rails_health_check
+ # Payment
+ get "/payment/new", to: "payments#new", as: "new_payment"
+ post "/payment", to: "payments#create", as: "payments"
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+
+ 
+ # Admin Routes
+ namespace :admin do
+   resources :cars, only: [:new, :create, :destroy]
+ end
 end
