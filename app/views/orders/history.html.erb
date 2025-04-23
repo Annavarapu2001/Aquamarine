@@ -1,0 +1,14 @@
+<div class="container mt-5">
+    <h2>Order History</h2>
+    <% @orders.each do |order| %>
+    <div class="card my-3">
+        <div class="card-body">
+        <h5>Order ID: <%= order.id %></h5>
+        <p>Total Amount: $<%= order.total_amount %></p>
+        <p>Order Date: <%= order.created_at.strftime("%Y-%m-%d") %></p>
+        </div>
+    </div>
+    <% end %>
+</div>
+
+

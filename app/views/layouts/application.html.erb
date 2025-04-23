@@ -11,11 +11,64 @@
   </head>
 
   <body>
-    <%= render 'shared/navbar' %>
+    <!-- 🔵 Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light px-4">
+      <a class="navbar-brand" href="/">🚗 CarHub</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <!-- Left Nav Links (e.g. Home) -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <%= link_to "Home", root_path, class: "nav-link" %>
+          </li>
+        </ul>
+
+        <!-- 🔍 Search + Sort + Actions -->
+        <div class="d-flex justify-content-between align-items-center w-100">
+
+          <!-- Search + Sort Form -->
+          <%= form_with url: cars_path, method: :get, local: true, class: "d-flex flex-grow-1 align-items-center me-3" do %>
+            <%= text_field_tag :query, params[:query], placeholder: "Search cars...", class: "form-control form-control-sm me-2 w-75" %>
+
+            <%= select_tag :sort,
+              options_for_select([
+                ["Sort by", ""],
+                ["Price: Low to High", "price_asc"],
+                ["Price: High to Low", "price_desc"],
+                ["Newest", "year_desc"],
+                ["Oldest", "year_asc"]
+              ], selected: params[:sort]),
+              class: "form-select form-select-sm me-2" %>
+
+            <%= submit_tag "Go", class: "btn btn-sm btn-outline-primary" %>
+          <% end %>
+
+          <!-- User + Cart Buttons -->
+          <div class="d-flex align-items-center gap-2">
+            <%= link_to "Cart", cart_path, class: "btn btn-outline-secondary btn-sm" %>
+            <%= link_to "Wishlist", wishlist_path, class: "btn btn-outline-secondary btn-sm" %>
+            <%= link_to "Past Orders", order_history_path, class: "btn btn-outline-secondary btn-sm" %>
+
+            <% if user_signed_in? %>
+              <span class="navbar-text me-2">👋 Hello, <%= current_user.username || current_user.email %></span>
+              <%= link_to "Sign Out", destroy_user_session_path, method: :delete, class: "btn btn-outline-danger btn-sm" %>
+            <% else %>
+              <%= link_to "Sign In", new_user_session_path, class: "btn btn-outline-primary btn-sm me-2" %>
+              <%= link_to "Sign Up", new_user_registration_path, class: "btn btn-primary btn-sm" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Flash messages -->
     <%= render 'shared/flash' %>
 
-    <main role="main" class="container">
+    <!-- Main Content -->
+    <main role="main" class="container mt-4">
       <%= yield %>
     </main>
   </body>
