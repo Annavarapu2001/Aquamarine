@@ -4,26 +4,26 @@
     <!-- 🔵 Left Sidebar: All Filters -->
     <div class="col-md-3" style="max-width: 280px;">
       <h5 class="mb-3">Filters</h5>
- 
+
       <%= form_with url: cars_path, method: :get, local: true do %>
         <!-- Fuel Type -->
         <div class="mb-3">
           <label>Fuel Type</label>
           <%= select_tag :fuel_type, options_for_select(["Petrol", "Diesel", "Electric", "Hybrid"], selected: params[:fuel_type]), prompt: "Select", class: "form-select" %>
         </div>
- 
+
         <!-- Make -->
         <div class="mb-3">
           <label>Make</label>
           <%= select_tag :make, options_for_select(["Kia", "Toyota", "BMW", "Honda"], selected: params[:make]), prompt: "Select", class: "form-select" %>
         </div>
- 
+
         <!-- Year -->
         <div class="mb-3">
           <label>Year</label>
           <%= select_tag :year, options_for_select((2015..2024).to_a.reverse, selected: params[:year]), prompt: "Select", class: "form-select" %>
         </div>
- 
+
         <!-- Price Range -->
         <div class="mb-3">
           <label>Price ($)</label>
@@ -32,7 +32,7 @@
             <%= number_field_tag :price_max, params[:price_max], placeholder: "Max", class: "form-control" %>
           </div>
         </div>
- 
+
         <!-- Ceiling Range -->
         <div class="mb-3">
           <label>Ceiling (ft)</label>
@@ -41,7 +41,7 @@
             <%= number_field_tag :ceiling_max, params[:ceiling_max], placeholder: "Max", class: "form-control" %>
           </div>
         </div>
- 
+
         <!-- Payload Range -->
         <div class="mb-4">
           <label>Payload (lbs)</label>
@@ -50,7 +50,7 @@
             <%= number_field_tag :payload_max, params[:payload_max], placeholder: "Max", class: "form-control" %>
           </div>
         </div>
- 
+
         <!-- Buttons -->
         <div class="d-flex justify-content-between">
           <%= submit_tag "Apply Filters", class: "btn btn-primary w-50 me-2" %>
@@ -58,29 +58,31 @@
         </div>
       <% end %>
     </div>
- 
+
     <!-- 🔵 Right Section: Cars -->
     <div class="col-md-9">
       <div class="row row-cols-1 row-cols-md-2 g-4">
         <% @cars.each do |car| %>
           <div class="col">
-            <div class="card h-100">
-              <%= image_tag car.images.split(",").first, class: "card-img-top", alt: car.make %>
-              <div class="card-body">
-                <h5 class="card-title"><%= car.make %> <%= car.model %></h5>
-                <p class="card-text">
-                  Year: <%= car.year %><br>
-                  Price: $<%= car.price %><br>
-                  Fuel: <%= car.fuel_type %><br>
-                  Altitude: <%= car.ceiling || "N/A" %><br>
-                  Payload: <%= car.payload || "N/A" %>
-                </p>
+            <%= link_to car_path(car), class: "text-decoration-none text-dark" do %>
+              <div class="card h-100">
+                <%= image_tag car.images.split(",").first, class: "card-img-top", alt: car.make %>
+                <div class="card-body">
+                  <h5 class="card-title"><%= car.make %> <%= car.model %></h5>
+                  <p class="card-text">
+                    Year: <%= car.year %><br>
+                    Price: $<%= car.price %><br>
+                    Fuel: <%= car.fuel_type %><br>
+                    Altitude: <%= car.ceiling || "N/A" %><br>
+                    Payload: <%= car.payload || "N/A" %>
+                  </p>
+                </div>
               </div>
-            </div>
+            <% end %>
           </div>
         <% end %>
       </div>
     </div>
- 
+
   </div>
 </div>

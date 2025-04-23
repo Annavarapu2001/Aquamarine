@@ -1,10 +1,4 @@
 Rails.application.routes.draw do
-  get 'cart/index'
-  get 'cart/add_item'
-  get 'cart/remove_item'
-  get 'cart/update_quantity'
-  get 'cars/index'
-  get 'cars/show'
   devise_for :users
   root "cars#index"  # Home page = browse cars
  

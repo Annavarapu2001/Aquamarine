@@ -9,11 +9,39 @@
 # migrations use external dependencies or application code.
 #
 # It's strongly recommended that you check this file into your version control system.
- 
-ActiveRecord::Schema[7.1].define(version: 2025_04_22_071843) do
+
+ActiveRecord::Schema[7.1].define(version: 2025_04_23_180613) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
- 
+
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.bigint "blob_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "filename", null: false
+    t.string "content_type"
+    t.text "metadata"
+    t.string "service_name", null: false
+    t.bigint "byte_size", null: false
+    t.string "checksum"
+    t.datetime "created_at", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "active_storage_variant_records", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.string "variation_digest", null: false
+    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
   create_table "cars", force: :cascade do |t|
     t.string "make"
     t.string "model"
@@ -27,7 +55,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_22_071843) do
     t.datetime "updated_at", null: false
     t.string "fuel_type"
   end
- 
+
   create_table "cart_items", force: :cascade do |t|
     t.bigint "cart_id", null: false
     t.bigint "car_id", null: false
@@ -37,58 +65,14 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_22_071843) do
     t.index ["car_id"], name: "index_cart_items_on_car_id"
     t.index ["cart_id"], name: "index_cart_items_on_cart_id"
   end
- 
+
   create_table "carts", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_carts_on_user_id"
   end
- 
-  create_table "event_registrations", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.bigint "event_id", null: false
-    t.bigint "car_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["car_id"], name: "index_event_registrations_on_car_id"
-    t.index ["event_id"], name: "index_event_registrations_on_event_id"
-    t.index ["user_id"], name: "index_event_registrations_on_user_id"
-  end
- 
-  create_table "event_votes", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.bigint "event_id", null: false
-    t.bigint "car_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["car_id"], name: "index_event_votes_on_car_id"
-    t.index ["event_id"], name: "index_event_votes_on_event_id"
-    t.index ["user_id"], name: "index_event_votes_on_user_id"
-  end
- 
-  create_table "events", force: :cascade do |t|
-    t.string "title"
-    t.string "location"
-    t.date "date"
-    t.string "status"
-    t.jsonb "photos", default: []
-    t.jsonb "winners", default: []
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
- 
-  create_table "feedbacks", force: :cascade do |t|
-    t.bigint "user_id"
-    t.text "content"
-    t.string "target_type"
-    t.bigint "target_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["target_type", "target_id"], name: "index_feedbacks_on_target_type_and_target_id"
-    t.index ["user_id"], name: "index_feedbacks_on_user_id"
-  end
- 
+
   create_table "orders", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.decimal "total_price"
@@ -105,7 +89,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_22_071843) do
     t.datetime "order_date"
     t.index ["user_id"], name: "index_orders_on_user_id"
   end
- 
+
   create_table "payment_methods", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "method_type"
@@ -116,7 +100,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_22_071843) do
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_payment_methods_on_user_id"
   end
- 
+
   create_table "purchases", force: :cascade do |t|
     t.string "orderID"
     t.bigint "user_id", null: false
@@ -131,7 +115,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_22_071843) do
     t.index ["shipping_address_id"], name: "index_purchases_on_shipping_address_id"
     t.index ["user_id"], name: "index_purchases_on_user_id"
   end
- 
+
   create_table "shipping_addresses", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "street"
@@ -142,20 +126,20 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_22_071843) do
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_shipping_addresses_on_user_id"
   end
- 
+
   create_table "users", force: :cascade do |t|
-    t.string "username"
-    t.string "password"
-    t.string "email"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
     t.string "reset_password_token"
-    t.datetime "reset_password_sent_at", precision: nil
-    t.datetime "remember_created_at", precision: nil
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "username"
+    t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
- 
+
   create_table "wishlist_items", force: :cascade do |t|
     t.bigint "wishlist_id", null: false
     t.bigint "car_id", null: false
@@ -164,24 +148,19 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_22_071843) do
     t.index ["car_id"], name: "index_wishlist_items_on_car_id"
     t.index ["wishlist_id"], name: "index_wishlist_items_on_wishlist_id"
   end
- 
+
   create_table "wishlists", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_wishlists_on_user_id"
   end
- 
+
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "cart_items", "cars"
   add_foreign_key "cart_items", "carts"
   add_foreign_key "carts", "users"
-  add_foreign_key "event_registrations", "cars"
-  add_foreign_key "event_registrations", "events"
-  add_foreign_key "event_registrations", "users"
-  add_foreign_key "event_votes", "cars"
-  add_foreign_key "event_votes", "events"
-  add_foreign_key "event_votes", "users"
-  add_foreign_key "feedbacks", "users"
   add_foreign_key "orders", "users"
   add_foreign_key "payment_methods", "users"
   add_foreign_key "purchases", "cars"

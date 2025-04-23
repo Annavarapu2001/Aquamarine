@@ -1,5 +1,22 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
+# == Schema Information
+#
+# Table name: cars
+#
+#  id         :bigint           not null, primary key
+#  ceiling    :float
+#  fuel_type  :string
+#  images     :text
+#  make       :string
+#  model      :string
+#  payload    :float
+#  price      :float
+#  range      :float
+#  year       :integer
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#
 one:
   make: MyString
   model: MyString

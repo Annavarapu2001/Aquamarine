@@ -12,7 +12,7 @@
 User.create!(
 [
     { username: "tmttplly", email: "tmttplly@gmail.com", password: "abc123" },
-    { username: "aannavarapa", email: "aannavarapa@gmail.com", password: "abc123" },
+    { username: "aannavarapa", email: "annavarapu@gmail.com", password: "abc123" },
     { username: "mjnnlgd1", email: "mjnnlgd1@gmail.com", password: "abc123" },
     { username: "mgoli", email: "mgoli@gmail.com", password: "abc123" } # 🔐 Admin login
 ]

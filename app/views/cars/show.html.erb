@@ -7,10 +7,10 @@
         <%= image_tag asset_path(@car.images), class: "img-fluid rounded" %>
       <% end %>
     </div>
- 
+
     <div class="col-md-6">
       <h2><%= "#{@car.make} #{@car.model}" %></h2>
- 
+
       <% if @car.images.is_a?(Array) %>
         <div id="carImageCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
           <div class="carousel-inner">
@@ -28,12 +28,12 @@
           </button>
         </div>
       <% end %>
- 
+
       <h4>₹<%= number_to_currency(@car.price, unit: "", precision: 0) %></h4>
       <p>Model Year: <%= @car.year %></p>
       <p><strong>Fuel Type:</strong> <%= @car.fuel_type %></p>
       <p><strong>Availability:</strong> In Stock</p>
- 
+
       <%= button_to "Add to Cart", add_item_cart_path(car_id: @car.id), method: :post, class: "btn btn-warning mb-2" %>
       <%= button_to "Add to Wishlist", add_item_wishlist_path(car_id: @car.id), method: :post, class: "btn btn-outline-primary" %>
     </div>
