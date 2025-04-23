@@ -1,2 +1,30 @@
-<h1>Wishlist#index</h1>
-<p>Find me in app/views/wishlist/index.html.erb</p>
+<div class="container mt-5">
+  <h2 class="mb-4">Your Wishlist</h2>
+ 
+  <% if @wishlist_items.present? %>
+    <div class="row">
+      <% @wishlist_items.each do |item| %>
+        <div class="col-md-4">
+          <div class="card mb-4 shadow-sm">
+            <%= image_tag asset_path(item.car.images), class: "card-img-top", alt: "#{item.car.make} #{item.car.model}" %>
+            <div class="card-body">
+              <h5 class="card-title"><%= "#{item.car.make} #{item.car.model}" %></h5>
+              <p class="card-text">₹<%= number_to_currency(item.car.price, unit: "", precision: 0) %></p>
+ 
+              <div class="d-flex justify-content-between">
+                <%= button_to "Move to Cart", move_to_cart_wishlist_path(car_id: item.car.id), method: :post, class: "btn btn-primary btn-sm" %>
+                <%= button_to "Remove", remove_item_wishlist_path(car_id: item.car.id), method: :delete, class: "btn btn-danger btn-sm" %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="alert alert-info">
+      Your wishlist is currently empty.
+    </div>
+  <% end %>
+</div>
+ 
+ 
