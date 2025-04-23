@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  make: MyString
+  model: MyString
+  year: 1
+  range: 1.5
+  ceiling: 1.5
+  payload: 1.5
+  price: 1.5
+  images: MyText
+
+two:
+  make: MyString
+  model: MyString
+  year: 1
+  range: 1.5
+  ceiling: 1.5
+  payload: 1.5
+  price: 1.5
+  images: MyText
