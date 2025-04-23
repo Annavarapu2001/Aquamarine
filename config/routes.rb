@@ -18,7 +18,7 @@ Rails.application.routes.draw do
   post "/wishlist/add_item", to: "wishlist#add_item", as: "add_item_wishlist"
   post "/wishlist/move_to_cart", to: "wishlist#move_to_cart", as: "move_to_cart_wishlist"
   delete "/wishlist/remove_item", to: "wishlist#remove_item", as: "remove_item_wishlist"
- 
+
  # Admin Routes
  namespace :admin do
    resources :cars, only: [:new, :create, :destroy]
