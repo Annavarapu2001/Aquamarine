@@ -36,7 +36,7 @@
   
     <div class="mb-3">
       <%= f.label :total_amount, "Total Amount" %>
-      <%= f.text_field :total_amount, class: "form-control", value: @order.total_amount || 1000 %>
+      <%= f.text_field :total_amount, class: "form-control", value: @order.total_amount  %>
     </div>
   
     <%= f.submit "Confirm Order", class: "btn btn-success" %>
