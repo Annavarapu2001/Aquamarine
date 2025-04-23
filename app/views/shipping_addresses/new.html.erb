@@ -1,2 +1,18 @@
-<h1>ShippingAddresses#new</h1>
-<p>Find me in app/views/shipping_addresses/new.html.erb</p>
+<div class="container mt-5">
+    <h2>Add Shipping Address</h2>
+    <%= form_with model: @shipping_address, local: true do |form| %>
+    <div class="mb-3">
+        <%= form.label :address_line %>
+        <%= form.text_field :address_line, class: "form-control" %>
+    </div>
+    <div class="mb-3">
+        <%= form.label :city %>
+        <%= form.text_field :city, class: "form-control" %>
+    </div>
+    <div class="mb-3">
+        <%= form.label :postal_code %>
+        <%= form.text_field :postal_code, class: "form-control" %>
+    </div>
+    <%= form.submit "Save Address", class: "btn btn-primary" %>
+    <% end %>
+</div>

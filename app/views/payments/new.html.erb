@@ -1,2 +1,18 @@
-<h1>Payments#new</h1>
-<p>Find me in app/views/payments/new.html.erb</p>
+<div class="container mt-5">
+    <h2>Add Payment Details</h2>
+    <%= form_with model: @payment, local: true do |form| %>
+    <div class="mb-3">
+        <%= form.label :payment_method %>
+        <%= form.text_field :payment_method, class: "form-control" %>
+    </div>
+    <div class="mb-3">
+        <%= form.label :payment_status %>
+        <%= form.select :payment_status, ['Paid', 'Pending'], {}, class: "form-control" %>
+    </div>
+    <div class="mb-3">
+        <%= form.label :payment_date %>
+        <%= form.date_field :payment_date, class: "form-control" %>
+    </div>
+    <%= form.submit "Save Payment", class: "btn btn-success" %>
+<% end %>
+</div>
