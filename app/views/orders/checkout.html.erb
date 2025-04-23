@@ -1,0 +1,45 @@
+<%= form_with model: @order, url: orders_path, method: :post, local: true do |f| %>
+
+    <h2 class="mb-4">Checkout</h2>
+  
+    <div class="mb-3">
+      <%= f.label :shipping_address, "Shipping Address" %>
+      <%= f.text_field :shipping_address, class: "form-control" %>
+    </div>
+  
+    <h4>Payment Details</h4>
+    <div class="mb-3">
+      <%= f.label :card_name, "Name on Card" %>
+      <%= f.text_field :card_name, class: "form-control" %>
+    </div>
+  
+    <div class="mb-3">
+      <%= f.label :card_number, "Card Number" %>
+      <%= f.text_field :card_number, class: "form-control" %>
+    </div>
+  
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <%= f.label :cvv, "CVV" %>
+        <%= f.text_field :cvv, class: "form-control" %>
+      </div>
+      <div class="col-md-6 mb-3">
+        <%= f.label :expiry_date, "Expiry Date (MM/YY)" %>
+        <%= f.text_field :expiry_date, class: "form-control" %>
+      </div>
+    </div>
+  
+    <div class="mb-3">
+      <%= f.label :payment_method, "Payment Method" %>
+      <%= f.text_field :payment_method, class: "form-control" %>
+    </div>
+  
+    <div class="mb-3">
+      <%= f.label :total_amount, "Total Amount" %>
+      <%= f.text_field :total_amount, class: "form-control", value: @order.total_amount || 1000 %>
+    </div>
+  
+    <%= f.submit "Confirm Order", class: "btn btn-success" %>
+
+
+  <% end %>
