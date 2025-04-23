@@ -1,2 +1,41 @@
-<h1>Cars#show</h1>
-<p>Find me in app/views/cars/show.html.erb</p>
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-6">
+      <% if @car.images.is_a?(Array) %>
+        <%= image_tag asset_path(@car.images.first), class: "img-fluid rounded" %>
+      <% else %>
+        <%= image_tag asset_path(@car.images), class: "img-fluid rounded" %>
+      <% end %>
+    </div>
+ 
+    <div class="col-md-6">
+      <h2><%= "#{@car.make} #{@car.model}" %></h2>
+ 
+      <% if @car.images.is_a?(Array) %>
+        <div id="carImageCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <% @car.images.each_with_index do |img, index| %>
+              <div class="carousel-item <%= 'active' if index == 0 %>">
+                <%= image_tag asset_path(img), class: "d-block w-100", alt: "Car image" %>
+              </div>
+            <% end %>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carImageCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carImageCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      <% end %>
+ 
+      <h4>₹<%= number_to_currency(@car.price, unit: "", precision: 0) %></h4>
+      <p>Model Year: <%= @car.year %></p>
+      <p><strong>Fuel Type:</strong> <%= @car.fuel_type %></p>
+      <p><strong>Availability:</strong> In Stock</p>
+ 
+      <%= button_to "Add to Cart", add_item_cart_path(car_id: @car.id), method: :post, class: "btn btn-warning mb-2" %>
+      <%= button_to "Add to Wishlist", add_item_wishlist_path(car_id: @car.id), method: :post, class: "btn btn-outline-primary" %>
+    </div>
+  </div>
+</div>

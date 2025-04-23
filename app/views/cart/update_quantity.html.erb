@@ -1,2 +1,7 @@
 <h1>Cart#update_quantity</h1>
 <p>Find me in app/views/cart/update_quantity.html.erb</p>
+<%= form_with url: update_quantity_cart_path, method: :patch, local: true do |form| %>
+    <%= form.hidden_field :car_id, value: car.id %>
+    <%= form.number_field :quantity, value: quantity, min: 1, class: "form-control d-inline w-25" %>
+    <%= form.submit "Update", class: "btn btn-primary" %>
+<% end %>
