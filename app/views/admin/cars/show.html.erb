@@ -1,0 +1,11 @@
+<% if @car.present? %>
+  <h2>Car Details</h2>
+ 
+  <p><strong>Make:</strong> <%= @car.make %></p>
+  <p><strong>Model:</strong> <%= @car.model %></p>
+  <p><strong>Year:</strong> <%= @car.year %></p>
+  <p><strong>Price:</strong> <%= number_to_currency(@car.price) %></p>
+  <p><strong>Quantity:</strong> <%= @car.quantity %></p>
+<% else %>
+  <p>Car not found.</p>
+<% end %>
