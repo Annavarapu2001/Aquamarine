@@ -60,29 +60,33 @@
     </div>
 
     <!-- 🔵 Right Section: Cars -->
+    <!-- 🔵 Right Section: Cars -->
     <div class="col-md-9">
-      <div class="row row-cols-1 row-cols-md-2 g-4">
-        <% @cars.each do |car| %>
-          <div class="col">
-            <%= link_to car_path(car), class: "text-decoration-none text-dark" do %>
-              <div class="card h-100">
-                <%= image_tag car.images.split(",").first, class: "card-img-top", alt: car.make %>
-                <div class="card-body">
-                  <h5 class="card-title"><%= car.make %> <%= car.model %></h5>
-                  <p class="card-text">
-                    Year: <%= car.year %><br>
-                    Price: $<%= car.price %><br>
-                    Fuel: <%= car.fuel_type %><br>
-                    Altitude: <%= car.ceiling || "N/A" %><br>
-                    Payload: <%= car.payload || "N/A" %>
-                  </p>
-                </div>
-              </div>
-            <% end %>
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    <% @cars.each do |car| %>
+      <% next if car.nil? %>
+      <div class="col">
+        <%= link_to car_path(car), class: "text-decoration-none text-dark" do %>
+          <div class="card h-100">
+            <% image_url = car.images.present? ? car.images.split(",").first : nil %>
+            <%= image_tag(image_url || "placeholder.jpg", class: "card-img-top", alt: car.make) %>
+ 
+            <div class="card-body">
+              <h5 class="card-title"><%= car.make %> <%= car.model %></h5>
+              <p class="card-text">
+                Year: <%= car.year %><br>
+                Price: $<%= car.price %><br>
+                Fuel: <%= car.fuel_type %><br>
+                Altitude: <%= car.ceiling || "N/A" %><br>
+                Payload: <%= car.payload || "N/A" %>
+              </p>
+            </div>
           </div>
         <% end %>
       </div>
-    </div>
+    <% end %>
+  </div>
+</div>
 
   </div>
 </div>
