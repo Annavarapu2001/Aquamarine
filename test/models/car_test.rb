@@ -10,6 +10,7 @@
 #  model      :string
 #  payload    :float
 #  price      :float
+#  quantity   :integer
 #  range      :float
 #  year       :integer
 #  created_at :datetime         not null

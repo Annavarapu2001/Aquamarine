@@ -48,4 +48,7 @@ class OrdersController < ApplicationController
       :total_amount # permitted here only for showing in form, ignored on save
     )
   end
+  
+
+
 end
