@@ -1,0 +1,55 @@
+<%= form_with model: [:admin, car], local: true do |form| %>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <%= form.label :make %>
+        <%= form.text_field :make, class: "form-control" %>
+      </div>
+  
+      <div class="col-md-6 mb-3">
+        <%= form.label :model %>
+        <%= form.text_field :model, class: "form-control" %>
+      </div>
+  
+      <div class="col-md-6 mb-3">
+        <%= form.label :year %>
+        <%= form.number_field :year, class: "form-control" %>
+      </div>
+  
+      <div class="col-md-6 mb-3">
+        <%= form.label :fuel_type %>
+        <%= form.select :fuel_type, ["Petrol", "Diesel", "Electric", "Hybrid"], prompt: "Select Fuel Type", class: "form-select" %>
+      </div>
+  
+      <div class="col-md-6 mb-3">
+        <%= form.label :price %>
+        <%= form.number_field :price, step: 0.01, class: "form-control" %>
+      </div>
+  
+      <div class="col-md-6 mb-3">
+        <%= form.label :range, "Range (in km)" %>
+        <%= form.number_field :range, step: 1, class: "form-control" %>
+      </div>
+  
+      <div class="col-md-6 mb-3">
+        <%= form.label :ceiling, "Ceiling Height (in m)" %>
+        <%= form.number_field :ceiling, step: 0.01, class: "form-control" %>
+      </div>
+  
+      <div class="col-md-6 mb-3">
+        <%= form.label :payload, "Payload Capacity (in kg)" %>
+        <%= form.number_field :payload, step: 1, class: "form-control" %>
+      </div>
+  
+      <div class="col-md-6 mb-3">
+        <%= form.label :quantity, "Available Quantity" %>
+        <%= form.number_field :quantity, step: 1, class: "form-control" %>
+      </div>
+  
+      <div class="col-md-12 mb-3">
+        <%= form.label :images, "Image URLs (comma-separated)" %>
+        <%= form.text_area :images, class: "form-control", rows: 2 %>
+      </div>
+    </div>
+  
+    <%= form.submit class: "btn btn-primary" %>
+  <% end %>

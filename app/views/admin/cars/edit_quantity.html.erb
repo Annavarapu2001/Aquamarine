@@ -1,0 +1,8 @@
+<h1>Update Quantity</h1>
+<%= form_with model: [:admin, @car], url: update_quantity_admin_car_path(@car), local: true do |form| %>
+    <div class="form-group">
+        <%= form.label :quantity %>
+        <%= form.number_field :quantity, class: "form-control" %>
+    </div>
+    <%= form.submit "Update", class: "btn btn-primary" %>
+<% end %>
