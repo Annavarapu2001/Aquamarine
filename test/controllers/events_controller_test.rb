@@ -1,6 +1,7 @@
 require "test_helper"
 
 class EventsControllerTest < ActionDispatch::IntegrationTest
+<<<<<<< HEAD
   test "should get new" do
     get events_new_url
     assert_response :success
@@ -15,4 +16,5 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     get events_index_url
     assert_response :success
   end
+=======
 end
