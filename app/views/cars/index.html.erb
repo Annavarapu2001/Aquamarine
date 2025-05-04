@@ -14,9 +14,12 @@
 
         <!-- Make -->
         <div class="mb-3">
-          <label>Make</label>
-          <%= select_tag :make, options_for_select(["Kia", "Toyota", "BMW", "Honda"], selected: params[:make]), prompt: "Select", class: "form-select" %>
-        </div>
+        <label>Make</label>
+        <%= select_tag :make,
+          options_for_select(Car.distinct.pluck(:make).sort, selected: params[:make]),
+          prompt: "Select Make",
+          class: "form-select" %>
+      </div>
 
         <!-- Year -->
         <div class="mb-3">
@@ -50,6 +53,18 @@
             <%= number_field_tag :payload_max, params[:payload_max], placeholder: "Max", class: "form-control" %>
           </div>
         </div>
+        <!-- Sort By -->
+<div class="mb-4">
+  <label>Sort By</label>
+  <%= select_tag :sort,
+    options_for_select([
+      ["Price: Low to High", "price_asc"],
+      ["Price: High to Low", "price_desc"],
+      ["Newest", "year_desc"],
+      ["Oldest", "year_asc"]
+    ], selected: params[:sort]),
+    class: "form-select" %>
+</div>
 
         <!-- Buttons -->
         <div class="d-flex justify-content-between">
