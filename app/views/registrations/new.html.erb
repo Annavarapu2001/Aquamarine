@@ -1,0 +1,11 @@
+<h1>Register Car for Event</h1>
+
+<%= form_with model: @registration, local: true do |form| %>
+  <%= form.label :event %>
+  <%= form.collection_select :event_id, @events, :id, :title %>
+
+  <%= form.label :car %>
+  <%= form.collection_select :car_id, @cars, :id, :model %>
+
+  <%= form.submit 'Register' %>
+<% end %>

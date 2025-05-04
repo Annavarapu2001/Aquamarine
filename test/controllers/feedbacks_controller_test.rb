@@ -1,7 +1,13 @@
 require "test_helper"
 
 class FeedbacksControllerTest < ActionDispatch::IntegrationTest
-  # test "the truth" do
-  #   assert true
-  # end
+  test "should get new" do
+    get feedbacks_new_url
+    assert_response :success
+  end
+
+  test "should get create" do
+    get feedbacks_create_url
+    assert_response :success
+  end
 end

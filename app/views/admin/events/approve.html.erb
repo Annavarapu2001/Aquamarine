@@ -1,0 +1,35 @@
+class Admin::EventsController < ApplicationController
+    before_action :authenticate_user!
+    before_action :ensure_admin!
+  
+    def index
+      @pending_events = Event.pending
+    end
+  
+    def approved
+      @approved_events = Event.approved
+    end
+  
+    def rejected
+      @rejected_events = Event.rejected
+    end
+  
+    def approve
+      event = Event.find(params[:id])
+      event.update(status: :approved, approved_at: Time.current)
+      redirect_to pending_admin_events_path, notice: "Event approved."
+    end
+  
+    def reject
+      event = Event.find(params[:id])
+      event.update(status: :rejected, rejection_reason: "Not suitable")
+      redirect_to pending_admin_events_path, alert: "Event rejected."
+    end
+  
+    private
+  
+    def ensure_admin!
+      redirect_to root_path, alert: "Access denied." unless current_user.admin?
+    end
+  end
+  

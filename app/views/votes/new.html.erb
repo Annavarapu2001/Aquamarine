@@ -1,0 +1,25 @@
+<h1>Vote for a Car</h1>
+
+<%= form_with(model: @vote, local: true) do |form| %>
+  <% if @vote.errors.any? %>
+    <div class="alert alert-danger">
+      <ul>
+        <% @vote.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :event_id %>
+    <%= form.collection_select :event_id, Event.approved, :id, :title, prompt: "Select Event" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :car_id %>
+    <%= form.collection_select :car_id, @cars || Car.all, :id, :make, prompt: "Select Car" %>
+  </div>
+
+  <%= form.submit "Submit Vote", class: "btn btn-primary" %>
+<% end %>

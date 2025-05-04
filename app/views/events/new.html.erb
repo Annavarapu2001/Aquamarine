@@ -1,0 +1,32 @@
+<h1>Propose New Event</h1>
+
+<%= form_with model: @event, local: true do |form| %>
+  <%= form.label :title %>
+  <%= form.text_field :title %>
+
+  <%= form.label :description %>
+  <%= form.text_area :description %>
+
+  <%= form.label :date %>
+  <%= form.date_select :date %>
+
+  <%= form.label :location %>
+  <%= form.text_field :location %>
+
+  <%= form.submit 'Submit Proposal' %>
+<% end %>
+
+
+<% if @last_event.present? %>
+  <% if @last_event.rejected? %>
+    <div class="alert alert-danger">
+      ❌ Your last event "<strong><%= @last_event.title %></strong>" was rejected.
+      <br>
+      📩 <strong>Reason:</strong> <%= @last_event.rejection_reason %>
+    </div>
+  <% elsif @last_event.approved? %>
+    <div class="alert alert-success">
+      ✅ Your event "<strong><%= @last_event.title %></strong>" has been approved. All the best!
+    </div>
+  <% end %>
+<% end %>

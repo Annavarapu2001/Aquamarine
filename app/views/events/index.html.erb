@@ -1,0 +1,17 @@
+<h1>Upcoming Events</h1>
+
+<% if @events.present? %>
+  <% @events.each do |event| %>
+    <div class="card mb-3 p-3 shadow-sm">
+      <h4><%= event.title %></h4>
+      <p><%= event.description %></p>
+      <p>
+        <strong>Date:</strong> <%= event.date.strftime('%B %d, %Y') %> |
+        <strong>Location:</strong> <%= event.location %>
+      </p>
+
+    </div>
+  <% end %>
+<% else %>
+  <p>No upcoming events found.</p>
+<% end %>

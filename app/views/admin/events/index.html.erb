@@ -1,0 +1,41 @@
+<h1>Pending Events</h1>
+<% if @pending_events.any? %>
+  <% @pending_events.each do |event| %>
+    <div class="card p-3 mb-2 shadow-sm">
+      <h5><%= event.title %></h5>
+      <p><%= event.description %></p>
+      <p><strong>Date:</strong> <%= event.date %> | <strong>Location:</strong> <%= event.location %></p>
+      <%= button_to "Approve", approve_admin_event_path(event), method: :patch, class: "btn btn-success btn-sm" %>
+      <%= button_to "Reject", reject_admin_event_path(event), method: :patch, class: "btn btn-danger btn-sm", data: { confirm: "Are you sure?" } %>
+    </div>
+  <% end %>
+<% else %>
+  <p>No pending events found.</p>
+<% end %>
+
+<h1>Approved Events</h1>
+<% if @approved_events.any? %>
+  <% @approved_events.each do |event| %>
+    <div class="card p-3 mb-2 shadow-sm">
+      <h5><%= event.title %></h5>
+      <p><%= event.description %></p>
+      <p><strong>Date:</strong> <%= event.date %> | <strong>Location:</strong> <%= event.location %></p>
+    </div>
+  <% end %>
+<% else %>
+  <p>No approved events found.</p>
+<% end %>
+
+<h1>Rejected Events</h1>
+<% if @rejected_events.any? %>
+  <% @rejected_events.each do |event| %>
+    <div class="card p-3 mb-2 shadow-sm">
+      <h5><%= event.title %></h5>
+      <p><%= event.description %></p>
+      <p><strong>Date:</strong> <%= event.date %> | <strong>Location:</strong> <%= event.location %></p>
+      <p><strong>Reason:</strong> <%= event.rejection_reason.presence || "N/A" %></p>
+    </div>
+  <% end %>
+<% else %>
+  <p>No rejected events found.</p>
+<% end %>

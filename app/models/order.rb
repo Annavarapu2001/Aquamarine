@@ -15,18 +15,22 @@
 #  total_price      :decimal(, )
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
+#  car_id           :bigint
 #  user_id          :bigint           not null
 #
 # Indexes
 #
+#  index_orders_on_car_id   (car_id)
 #  index_orders_on_user_id  (user_id)
 #
 # Foreign Keys
 #
+#  fk_rails_...  (car_id => cars.id)
 #  fk_rails_...  (user_id => users.id)
 #
 class Order < ApplicationRecord
   belongs_to :user
-has_many :purchases
-has_many :order_items
+  belongs_to :car, optional: true
+  has_many :purchases
+  has_many :order_items
 end
