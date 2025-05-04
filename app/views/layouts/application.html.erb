@@ -57,22 +57,11 @@
           <% end %>
         </ul>
  
-        <!-- 🔍 Search + Sort -->
+        <!-- 🔍 Search -->
         <div class="d-flex justify-content-between align-items-center w-100">
           <% unless user_signed_in? && current_user.admin? %>
             <%= form_with url: cars_path, method: :get, local: true, class: "d-flex flex-grow-1 align-items-center me-3" do %>
-              <%= text_field_tag :query, params[:query], placeholder: "Search cars...", class: "form-control form-control-sm me-2 w-75" %>
- 
-              <%= select_tag :sort,
-                options_for_select([
-                  ["Sort by", ""],
-                  ["Price: Low to High", "price_asc"],
-                  ["Price: High to Low", "price_desc"],
-                  ["Newest", "year_desc"],
-                  ["Oldest", "year_asc"]
-                ], selected: params[:sort]),
-                class: "form-select form-select-sm me-2" %>
- 
+              <%= text_field_tag :query, params[:query], placeholder: "Search cars...", class: "form-control form-control-sm me-2 flex-grow-1" %>
               <%= submit_tag "Go", class: "btn btn-sm btn-outline-primary" %>
             <% end %>
           <% end %>
@@ -106,4 +95,5 @@
     </main>
   </body>
 </html>
+ 
  
