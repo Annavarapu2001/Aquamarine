@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_04_30_155908) do
+ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -55,6 +55,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_30_155908) do
     t.datetime "updated_at", null: false
     t.string "fuel_type"
     t.integer "quantity"
+    t.bigint "user_id"
+    t.index ["user_id"], name: "index_cars_on_user_id"
   end
 
   create_table "cart_items", force: :cascade do |t|
@@ -74,6 +76,33 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_30_155908) do
     t.index ["user_id"], name: "index_carts_on_user_id"
   end
 
+  create_table "events", force: :cascade do |t|
+    t.string "title"
+    t.text "description"
+    t.date "date"
+    t.string "location"
+    t.integer "status"
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "rejection_reason"
+    t.datetime "approved_at"
+    t.index ["user_id"], name: "index_events_on_user_id"
+  end
+
+  create_table "feedbacks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "event_id", null: false
+    t.text "comment"
+    t.integer "rating"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "purchase_id", null: false
+    t.index ["event_id"], name: "index_feedbacks_on_event_id"
+    t.index ["purchase_id"], name: "index_feedbacks_on_purchase_id"
+    t.index ["user_id"], name: "index_feedbacks_on_user_id"
+  end
+
   create_table "orders", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.decimal "total_price"
@@ -88,6 +117,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_30_155908) do
     t.string "shipping_address"
     t.string "payment_method"
     t.datetime "order_date"
+    t.bigint "car_id"
+    t.index ["car_id"], name: "index_orders_on_car_id"
     t.index ["user_id"], name: "index_orders_on_user_id"
   end
 
@@ -117,6 +148,17 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_30_155908) do
     t.index ["user_id"], name: "index_purchases_on_user_id"
   end
 
+  create_table "registrations", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "car_id", null: false
+    t.bigint "event_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["car_id"], name: "index_registrations_on_car_id"
+    t.index ["event_id"], name: "index_registrations_on_event_id"
+    t.index ["user_id"], name: "index_registrations_on_user_id"
+  end
+
   create_table "shipping_addresses", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "street"
@@ -142,6 +184,19 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_30_155908) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  create_table "votes", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "registration_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "event_id", null: false
+    t.bigint "car_id", null: false
+    t.index ["car_id"], name: "index_votes_on_car_id"
+    t.index ["event_id"], name: "index_votes_on_event_id"
+    t.index ["registration_id"], name: "index_votes_on_registration_id"
+    t.index ["user_id"], name: "index_votes_on_user_id"
+  end
+
   create_table "wishlist_items", force: :cascade do |t|
     t.bigint "wishlist_id", null: false
     t.bigint "car_id", null: false
@@ -160,16 +215,29 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_30_155908) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "cars", "users"
   add_foreign_key "cart_items", "cars"
   add_foreign_key "cart_items", "carts"
   add_foreign_key "carts", "users"
+  add_foreign_key "events", "users"
+  add_foreign_key "feedbacks", "events"
+  add_foreign_key "feedbacks", "purchases"
+  add_foreign_key "feedbacks", "users"
+  add_foreign_key "orders", "cars"
   add_foreign_key "orders", "users"
   add_foreign_key "payment_methods", "users"
   add_foreign_key "purchases", "cars"
   add_foreign_key "purchases", "payment_methods"
   add_foreign_key "purchases", "shipping_addresses"
   add_foreign_key "purchases", "users"
+  add_foreign_key "registrations", "cars"
+  add_foreign_key "registrations", "events"
+  add_foreign_key "registrations", "users"
   add_foreign_key "shipping_addresses", "users"
+  add_foreign_key "votes", "cars"
+  add_foreign_key "votes", "events"
+  add_foreign_key "votes", "registrations"
+  add_foreign_key "votes", "users"
   add_foreign_key "wishlist_items", "cars"
   add_foreign_key "wishlist_items", "wishlists"
   add_foreign_key "wishlists", "users"

@@ -36,6 +36,10 @@ class User < ApplicationRecord
   has_many :event_registrations
   has_many :event_votes
   has_many :orders
+  has_many :events
+  has_many :registrations
+  has_many :cars
+  has_many :votes
 end
 
 

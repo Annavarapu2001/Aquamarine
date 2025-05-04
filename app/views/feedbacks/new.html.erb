@@ -1,0 +1,17 @@
+<h1>Leave Feedback</h1>
+
+<%= form_with model: @feedback, local: true do |form| %>
+  <%= form.label :event_id, "Event (optional)" %>
+  <%= form.collection_select :event_id, @events, :id, :title, include_blank: true %>
+
+  <%= form.label :purchase_id, "Purchase (optional)" %>
+  <%= form.collection_select :purchase_id, @purchases, :id, :id, include_blank: true %>
+
+  <%= form.label :rating %>
+  <%= form.number_field :rating, in: 1..5, step: 1 %>
+
+  <%= form.label :comment %>
+  <%= form.text_area :comment %>
+
+  <%= form.submit "Submit Feedback", class: "btn btn-success mt-2" %>
+<% end %>

@@ -1,0 +1,7 @@
+<h1><%= @event.title %> - Results</h1>
+
+<% if @winning_car %>
+  <h3>🏆 Winning Car: <%= @car.make %> <%= @car.model %></h3>
+<% else %>
+  <p>No votes yet!</p>
+<% end %>

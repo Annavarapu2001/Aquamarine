@@ -1,0 +1,14 @@
+<h1><%= action_name.capitalize %> Events</h1>
+
+<% events = instance_variable_get("@#{action_name}_events") %>
+<% if events.present? %>
+  <% events.each do |event| %>
+    <div class="card mb-3 p-3 shadow-sm">
+      <h4><%= event.title %></h4>
+      <p><%= event.description %></p>
+      <p><strong>Date:</strong> <%= event.date %> | <strong>Location:</strong> <%= event.location %></p>
+    </div>
+  <% end %>
+<% else %>
+  <p>No <%= action_name %> events found.</p>
+<% end %>
