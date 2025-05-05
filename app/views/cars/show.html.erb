@@ -1,22 +1,14 @@
-<div class="container mt-5">
-  <div class="row">
-    <div class="col-md-6">
-      <% if @car.images.is_a?(Array) %>
-        <%= image_tag asset_path(@car.images.first), class: "img-fluid rounded" %>
-      <% else %>
-        <%= image_tag asset_path(@car.images), class: "img-fluid rounded" %>
-      <% end %>
-    </div>
-
-    <div class="col-md-6">
-      <h2><%= "#{@car.make} #{@car.model}" %></h2>
-
+<div class="container-fluid mt-4">
+  <div class="row g-0">
+ 
+    <!-- 🖼️ Image Carousel (60%) -->
+    <div class="col-md-7">
       <% if @car.images.is_a?(Array) %>
         <div id="carImageCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
           <div class="carousel-inner">
             <% @car.images.each_with_index do |img, index| %>
               <div class="carousel-item <%= 'active' if index == 0 %>">
-                <%= image_tag asset_path(img), class: "d-block w-100", alt: "Car image" %>
+                <%= image_tag img, class: "d-block w-100 rounded", alt: "Car Image" %>
               </div>
             <% end %>
           </div>
@@ -27,15 +19,65 @@
             <span class="carousel-control-next-icon"></span>
           </button>
         </div>
+      <% else %>
+        <%= image_tag @car.images, class: "img-fluid rounded w-100" %>
       <% end %>
-
-      <h4>₹<%= number_to_currency(@car.price, unit: "", precision: 0) %></h4>
-      <p>Model Year: <%= @car.year %></p>
-      <p><strong>Fuel Type:</strong> <%= @car.fuel_type %></p>
-      <p><strong>Availability:</strong> In Stock</p>
-
-      <%= button_to "Add to Cart", add_item_cart_path(car_id: @car.id), method: :post, class: "btn btn-warning mb-2" %>
-      <%= button_to "Add to Wishlist", add_item_wishlist_path(car_id: @car.id), method: :post, class: "btn btn-outline-primary" %>
     </div>
+ 
+    <!-- 📋 Car Info Panel (40%) -->
+    <div class="col-md-5">
+      <div class="bg-light p-4 rounded shadow-sm h-100 d-flex flex-column justify-content-between">
+        <div>
+          <h3 class="fw-bold mb-2"><%= "#{@car.make} #{@car.model}" %></h3>
+          <p class="fs-4 text-success fw-semibold">₹<%= number_to_currency(@car.price, unit: "", precision: 0) %></p>
+          <p><strong>Model Year:</strong> <%= @car.year %></p>
+          <p><strong>Fuel Type:</strong> <%= @car.fuel_type %></p>
+          <p><strong>Altitude:</strong> <%= @car.ceiling || "N/A" %></p>
+          <p><strong>Payload:</strong> <%= @car.payload || "N/A" %></p>
+          <p><strong>Quantity Left:</strong> <%= @car.quantity || "N/A" %></p>
+          <p class="text-success fw-bold">✅ In Stock</p>
+ 
+          <!-- ⭐ Average Rating -->
+          <div class="my-2">
+            <strong>Average Rating:</strong>
+            <% avg = @car.comments.average(:rating)&.round(1) %>
+            <%= avg ? "#{avg} / 5 ⭐" : "No ratings yet" %>
+          </div>
+        </div>
+ 
+        <!-- 🛒 Buttons -->
+        <div>
+          <%= button_to "Add to Cart", add_item_cart_path(car_id: @car.id), method: :post, class: "btn btn-success w-100 mb-2" %>
+          <%= button_to "Add to Wishlist", add_item_wishlist_path(car_id: @car.id), method: :post, class: "btn btn-outline-primary w-100" %>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- 💬 Comments Section -->
+    <div class="col-12 mt-4">
+      <div class="bg-white p-4 rounded shadow-sm">
+        <h5 class="fw-bold mb-3">Comments</h5>
+ 
+        <% if @car.comments.any? %>
+          <% @car.comments.each do |comment| %>
+            <div class="mb-3 border-bottom pb-2">
+              <strong><%= comment.user.username rescue "Anonymous" %></strong>
+              <p class="mb-1"><%= comment.content %></p>
+              <p class="mb-0">⭐ <strong><%= comment.rating %></strong> / 5</p>
+              <small class="text-muted"><%= time_ago_in_words(comment.created_at) %> ago</small>
+            </div>
+          <% end %>
+        <% else %>
+          <p class="text-muted">No comments yet. Be the first to leave one after purchasing!</p>
+        <% end %>
+ 
+        <% if user_signed_in? && current_user.orders.joins(:order_items).exists?(car_id: @car.id) %>
+          <div class="alert alert-info mt-3">
+            You can leave a review from your <%= link_to "Order History", order_history_path %>.
+          </div>
+        <% end %>
+      </div>
+    </div>
+ 
   </div>
 </div>
