@@ -1,6 +1,6 @@
 <div class="container-fluid mt-4">
   <div class="row g-0">
-
+ 
     <!-- 🖼️ Image Carousel (60%) -->
     <div class="col-md-7">
       <% if @car.images.is_a?(Array) %>
@@ -23,7 +23,7 @@
         <%= image_tag @car.images, class: "img-fluid rounded w-100" %>
       <% end %>
     </div>
-
+ 
     <!-- 📋 Car Info Panel (40%) -->
     <div class="col-md-5">
       <div class="bg-light p-4 rounded shadow-sm h-100 d-flex flex-column justify-content-between">
@@ -36,7 +36,7 @@
           <p><strong>Payload:</strong> <%= @car.payload || "N/A" %></p>
           <p><strong>Quantity Left:</strong> <%= @car.quantity || "N/A" %></p>
           <p class="text-success fw-bold">✅ In Stock</p>
-
+ 
           <!-- ⭐ Average Rating -->
           <div class="my-2">
             <strong>Average Rating:</strong>
@@ -44,7 +44,7 @@
             <%= avg ? "#{avg} / 5 ⭐" : "No ratings yet" %>
           </div>
         </div>
-
+ 
         <!-- 🛒 Buttons -->
         <div>
           <%= button_to "Add to Cart", add_item_cart_path(car_id: @car.id), method: :post, class: "btn btn-success w-100 mb-2" %>
@@ -52,12 +52,12 @@
         </div>
       </div>
     </div>
-
+ 
     <!-- 💬 Comments Section -->
     <div class="col-12 mt-4">
       <div class="bg-white p-4 rounded shadow-sm">
         <h5 class="fw-bold mb-3">Comments</h5>
-
+ 
         <% if @car.comments.any? %>
           <% @car.comments.each do |comment| %>
             <div class="mb-3 border-bottom pb-2">
@@ -70,7 +70,7 @@
         <% else %>
           <p class="text-muted">No comments yet. Be the first to leave one after purchasing!</p>
         <% end %>
-
+ 
         <% if user_signed_in? && current_user.orders.joins(:order_items).exists?(car_id: @car.id) %>
           <div class="alert alert-info mt-3">
             You can leave a review from your <%= link_to "Order History", order_history_path %>.
@@ -78,6 +78,6 @@
         <% end %>
       </div>
     </div>
-
+ 
   </div>
 </div>

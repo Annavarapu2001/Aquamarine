@@ -28,17 +28,11 @@
 #
  
 class Event < ApplicationRecord
-  has_many :votes
-  has_many :registrations
-  has_many :cars, through: :registrations
-  has_many :users, through: :registrations
-  belongs_to :user
+    has_many :votes
+    has_many :registrations
+    has_many :cars, through: :registrations
+    belongs_to :user
+    enum status: { pending: 0, approved: 1, rejected: 2 }
 
-  # 🔥 Add this line to support winning car association
-  belongs_to :winning_car, class_name: "Car", optional: true
-
-  enum status: { pending: 0, approved: 1, rejected: 2 }
-
-  scope :upcoming, -> { approved.where('date >= ?', Date.today).order(date: :asc) }
+    scope :upcoming, -> { approved.where('date >= ?', Date.today).order(date: :asc) }
 end
-
