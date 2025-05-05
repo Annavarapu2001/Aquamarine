@@ -1,31 +1,38 @@
 <h1>Propose New Event</h1>
-
+ 
 <%= form_with model: @event, local: true do |form| %>
-  <%= form.label :title %>
-  <%= form.text_field :title %>
-
-  <%= form.label :description %>
-  <%= form.text_area :description %>
-
-  <%= form.label :date %>
-  <%= form.date_select :date %>
-
-  <%= form.label :location %>
-  <%= form.text_field :location %>
-
-  <%= form.submit 'Submit Proposal' %>
+  <div class="mb-3">
+    <%= form.label :title %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+ 
+  <div class="mb-3">
+    <%= form.label :description %>
+    <%= form.text_area :description, class: "form-control" %>
+  </div>
+ 
+  <div class="mb-3">
+    <%= form.label :date %>
+    <%= form.date_select :date, class: "form-control" %>
+  </div>
+ 
+  <div class="mb-3">
+    <%= form.label :location %>
+    <%= form.text_field :location, class: "form-control" %>
+  </div>
+ 
+  <%= form.submit 'Submit Proposal', class: "btn btn-primary" %>
 <% end %>
-
-
+ 
 <% if @last_event.present? %>
   <% if @last_event.rejected? %>
-    <div class="alert alert-danger">
+    <div class="alert alert-danger mt-4">
       ❌ Your last event "<strong><%= @last_event.title %></strong>" was rejected.
       <br>
       📩 <strong>Reason:</strong> <%= @last_event.rejection_reason %>
     </div>
   <% elsif @last_event.approved? %>
-    <div class="alert alert-success">
+    <div class="alert alert-success mt-4">
       ✅ Your event "<strong><%= @last_event.title %></strong>" has been approved. All the best!
     </div>
   <% end %>
