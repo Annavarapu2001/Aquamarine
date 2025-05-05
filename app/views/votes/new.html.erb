@@ -1,4 +1,4 @@
-<h1>Vote for a Car</h1>
+<h1 class="mb-4">Vote for a Car</h1>
 
 <%= form_with(model: @vote, local: true) do |form| %>
   <% if @vote.errors.any? %>
@@ -11,15 +11,34 @@
     </div>
   <% end %>
 
+  <!-- 🔸 Event Selection -->
+  <% if @event.present? %>
+    <%= form.hidden_field :event_id, value: @event.id %>
+    <div class="mb-3">
+      <label class="form-label"><strong>Event:</strong></label>
+      <p class="form-control-plaintext"><%= @event.title %></p>
+    </div>
+  <% else %>
+    <div class="mb-3">
+      <%= form.label :event_id, "Event" %>
+      <%= form.collection_select :event_id, Event.approved, :id, :title, { prompt: "Select Event" }, {
+        class: "form-select",
+        onchange: "window.location = '?event_id=' + this.value"
+      } %>
+    </div>
+  <% end %>
+
+  <!-- 🔸 Cars Dropdown -->
   <div class="mb-3">
-    <%= form.label :event_id %>
-    <%= form.collection_select :event_id, Event.approved, :id, :title, prompt: "Select Event" %>
+    <% if @cars.present? %>
+      <%= form.label :car_id, "Car" %>
+      <%= form.collection_select :car_id, @cars, :id, ->(car) {
+        "#{car.make} #{car.model} (#{car.user.username || car.user.email})"
+      }, { prompt: "Select Car" }, { class: "form-select" } %>
+    <% else %>
+      <p class="text-muted fst-italic">No eligible cars available to vote for this event.</p>
+    <% end %>
   </div>
 
-  <div class="mb-3">
-    <%= form.label :car_id %>
-    <%= form.collection_select :car_id, @cars || Car.all, :id, :make, prompt: "Select Car" %>
-  </div>
-
-  <%= form.submit "Submit Vote", class: "btn btn-primary" %>
+  <%= form.submit "Submit Vote", class: "btn btn-primary", disabled: @cars.blank? %>
 <% end %>

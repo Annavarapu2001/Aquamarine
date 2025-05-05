@@ -1,0 +1,68 @@
+<div style="position: fixed; top: 70px; bottom: 0; left: 0; width: 20%; padding: 1rem; overflow-y: auto; background-color: #ffffff; border-right: 1px solid #ddd; z-index: 1000;">
+  <%= form_with url: cars_path, method: :get, local: true do %>
+
+    <!-- Fuel Type -->
+    <div class="mb-3">
+      <label>Fuel Type</label>
+      <%= select_tag :fuel_type, options_for_select(["Petrol", "Diesel", "Electric", "Hybrid"], selected: params[:fuel_type]), prompt: "Select", class: "form-select" %>
+    </div>
+
+    <!-- Make -->
+    <div class="mb-3">
+      <label>Make</label>
+      <%= select_tag :make, options_for_select(Car.distinct.pluck(:make).sort, selected: params[:make]), prompt: "Select Make", class: "form-select" %>
+    </div>
+
+    <!-- Year -->
+    <div class="mb-3">
+      <label>Year</label>
+      <%= select_tag :year, options_for_select((2015..2024).to_a.reverse, selected: params[:year]), prompt: "Select", class: "form-select" %>
+    </div>
+
+    <!-- Price Range -->
+    <div class="mb-3">
+      <label>Price ($)</label>
+      <div class="d-flex gap-2">
+        <%= number_field_tag :price_min, params[:price_min], placeholder: "Min", class: "form-control" %>
+        <%= number_field_tag :price_max, params[:price_max], placeholder: "Max", class: "form-control" %>
+      </div>
+    </div>
+
+    <!-- Ceiling -->
+    <div class="mb-3">
+      <label>Ceiling (ft)</label>
+      <div class="d-flex gap-2">
+        <%= number_field_tag :ceiling_min, params[:ceiling_min], placeholder: "Min", class: "form-control" %>
+        <%= number_field_tag :ceiling_max, params[:ceiling_max], placeholder: "Max", class: "form-control" %>
+      </div>
+    </div>
+
+    <!-- Payload -->
+    <div class="mb-4">
+      <label>Payload (lbs)</label>
+      <div class="d-flex gap-2">
+        <%= number_field_tag :payload_min, params[:payload_min], placeholder: "Min", class: "form-control" %>
+        <%= number_field_tag :payload_max, params[:payload_max], placeholder: "Max", class: "form-control" %>
+      </div>
+    </div>
+
+    <!-- Sort -->
+    <div class="mb-4">
+      <label>Sort By</label>
+      <%= select_tag :sort,
+        options_for_select([
+          ["Price: Low to High", "price_asc"],
+          ["Price: High to Low", "price_desc"],
+          ["Newest", "year_desc"],
+          ["Oldest", "year_asc"]
+        ], selected: params[:sort]), class: "form-select" %>
+    </div>
+
+    <!-- Buttons -->
+    <div class="d-flex justify-content-between">
+      <%= submit_tag "Apply Filters", class: "btn btn-primary w-50 me-2" %>
+      <%= link_to "Reset", cars_path, class: "btn btn-outline-secondary w-50" %>
+    </div>
+
+  <% end %>
+</div>

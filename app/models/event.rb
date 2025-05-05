@@ -10,27 +10,35 @@
 #  rejection_reason :text
 #  status           :integer
 #  title            :string
+#  voting_closed    :boolean
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
 #  user_id          :bigint           not null
+#  winning_car_id   :bigint
 #
 # Indexes
 #
-#  index_events_on_user_id  (user_id)
+#  index_events_on_user_id         (user_id)
+#  index_events_on_winning_car_id  (winning_car_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (user_id => users.id)
+#  fk_rails_...  (winning_car_id => cars.id)
 #
  
 class Event < ApplicationRecord
-    has_many :votes
-   
-    has_many :registrations
-    has_many :cars, through: :registrations
-    belongs_to :user
-   
-    enum status: { pending: 0, approved: 1, rejected: 2 }
-   
-    scope :upcoming, -> { approved.where('date >= ?', Date.today).order(date: :asc) }
-  end
+  has_many :votes
+  has_many :registrations
+  has_many :cars, through: :registrations
+  has_many :users, through: :registrations
+  belongs_to :user
+
+  # 🔥 Add this line to support winning car association
+  belongs_to :winning_car, class_name: "Car", optional: true
+
+  enum status: { pending: 0, approved: 1, rejected: 2 }
+
+  scope :upcoming, -> { approved.where('date >= ?', Date.today).order(date: :asc) }
+end
+

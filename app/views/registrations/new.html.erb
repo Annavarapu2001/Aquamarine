@@ -1,11 +1,20 @@
 <h1>Register Car for Event</h1>
 
 <%= form_with model: @registration, local: true do |form| %>
-  <%= form.label :event %>
-  <%= form.collection_select :event_id, @events, :id, :title %>
+  <div class="mb-3">
+    <%= form.label :event, class: "form-label" %>
+    <%= form.collection_select :event_id, @events, :id, :title, {}, { class: "form-select" } %>
+  </div>
 
-  <%= form.label :car %>
-  <%= form.collection_select :car_id, @cars, :id, :model %>
+  <div class="mb-3">
+    <%= form.label :car, class: "form-label" %>
+    <% if @cars.any? %>
+      <%= form.collection_select :car_id, @cars, :id, :model, {}, { class: "form-select" } %>
+    <% else %>
+      <p class="text-danger">⚠️ You have no purchased cars eligible for registration.</p>
+    <% end %>
+  </div>
 
-  <%= form.submit 'Register' %>
+  <%= form.submit 'Register', class: "btn btn-primary", disabled: @cars.empty? %>
 <% end %>
+

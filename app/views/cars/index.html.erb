@@ -1,107 +1,44 @@
-<div class="container mt-4">
-  <div class="row">
-    
-    <!-- 🔵 Left Sidebar: All Filters -->
-    <div class="col-md-3" style="max-width: 280px;">
-      <h5 class="mb-3">Filters</h5>
+<div class="container-fluid mt-4">
+  <div class="row" style="height: 85vh;">
 
-      <%= form_with url: cars_path, method: :get, local: true do %>
-        <!-- Fuel Type -->
-        <div class="mb-3">
-          <label>Fuel Type</label>
-          <%= select_tag :fuel_type, options_for_select(["Petrol", "Diesel", "Electric", "Hybrid"], selected: params[:fuel_type]), prompt: "Select", class: "form-select" %>
-        </div>
-
-        <!-- Make -->
-        <div class="mb-3">
-        <label>Make</label>
-        <%= select_tag :make,
-          options_for_select(Car.distinct.pluck(:make).sort, selected: params[:make]),
-          prompt: "Select Make",
-          class: "form-select" %>
+    <!-- 📌 Fixed Sidebar (20%) -->
+    <div style="position: fixed; top: 80px; left: 0; bottom: 0; width: 20%; overflow-y: auto; border-right: 1px solid #eee; background-color: #fff; z-index: 1030;">
+      <div class="p-3">
+        <%= render 'shared/filters' %>
       </div>
-
-        <!-- Year -->
-        <div class="mb-3">
-          <label>Year</label>
-          <%= select_tag :year, options_for_select((2015..2024).to_a.reverse, selected: params[:year]), prompt: "Select", class: "form-select" %>
-        </div>
-
-        <!-- Price Range -->
-        <div class="mb-3">
-          <label>Price ($)</label>
-          <div class="d-flex gap-2">
-            <%= number_field_tag :price_min, params[:price_min], placeholder: "Min", class: "form-control" %>
-            <%= number_field_tag :price_max, params[:price_max], placeholder: "Max", class: "form-control" %>
-          </div>
-        </div>
-
-        <!-- Ceiling Range -->
-        <div class="mb-3">
-          <label>Ceiling (ft)</label>
-          <div class="d-flex gap-2">
-            <%= number_field_tag :ceiling_min, params[:ceiling_min], placeholder: "Min", class: "form-control" %>
-            <%= number_field_tag :ceiling_max, params[:ceiling_max], placeholder: "Max", class: "form-control" %>
-          </div>
-        </div>
-
-        <!-- Payload Range -->
-        <div class="mb-4">
-          <label>Payload (lbs)</label>
-          <div class="d-flex gap-2">
-            <%= number_field_tag :payload_min, params[:payload_min], placeholder: "Min", class: "form-control" %>
-            <%= number_field_tag :payload_max, params[:payload_max], placeholder: "Max", class: "form-control" %>
-          </div>
-        </div>
-        <!-- Sort By -->
-<div class="mb-4">
-  <label>Sort By</label>
-  <%= select_tag :sort,
-    options_for_select([
-      ["Price: Low to High", "price_asc"],
-      ["Price: High to Low", "price_desc"],
-      ["Newest", "year_desc"],
-      ["Oldest", "year_asc"]
-    ], selected: params[:sort]),
-    class: "form-select" %>
-</div>
-
-        <!-- Buttons -->
-        <div class="d-flex justify-content-between">
-          <%= submit_tag "Apply Filters", class: "btn btn-primary w-50 me-2" %>
-          <%= link_to "Reset", cars_path, class: "btn btn-outline-secondary w-50" %>
-        </div>
-      <% end %>
     </div>
 
-    <!-- 🔵 Right Section: Cars -->
-  
-    <div class="col-md-9">
-  <div class="row row-cols-1 row-cols-md-2 g-4">
-    <% @cars.each do |car| %>
-      <% next if car.nil? %>
-      <div class="col">
-        <%= link_to car_path(car), class: "text-decoration-none text-dark" do %>
-          <div class="card h-100">
-            <% image_url = car.images.present? ? car.images.split(",").first : nil %>
-            <%= image_tag(image_url || "placeholder.jpg", class: "card-img-top", alt: car.make) %>
- 
-            <div class="card-body">
-              <h5 class="card-title"><%= car.make %> <%= car.model %></h5>
-              <p class="card-text">
-                Year: <%= car.year %><br>
-                Price: $<%= car.price %><br>
-                Fuel: <%= car.fuel_type %><br>
-                Altitude: <%= car.ceiling || "N/A" %><br>
-                Payload: <%= car.payload || "N/A" %>
-              </p>
-            </div>
+    <!-- 🚘 Main Content (80%) -->
+    <div style="margin-left: 20%; width: 80%; height: 85vh; overflow-y: auto; padding: 0 1rem;">
+
+      <!-- 🏆 Winner Banner -->
+      <% latest_winner_event = Event.where(voting_closed: true).where.not(winning_car_id: nil).order(updated_at: :desc).first %>
+      <% if latest_winner_event %>
+        <%= link_to winners_events_path, class: "text-decoration-none" do %>
+          <div class="rounded p-3 mb-4 d-flex align-items-center justify-content-center" style="background: linear-gradient(90deg, #f4f4f4, #ffe8a1); border: 1px solid #ddd;">
+            <span class="fs-5 fw-semibold text-dark me-2">🏆 <%= latest_winner_event.title %> Winner:</span>
+            <strong class="text-primary"><%= latest_winner_event.winning_car.make %> <%= latest_winner_event.winning_car.model %></strong>
+          </div>
+        <% end %>
+      <% end %>
+
+      <!-- 🚗 Car Cards (4 per row) -->
+      <div class="row row-cols-1 row-cols-md-4 g-4">
+        <% @cars.each do |car| %>
+          <% next if car.nil? %>
+          <div class="col">
+            <%= link_to car_path(car), class: "text-decoration-none text-dark" do %>
+              <div class="card h-100 shadow-sm">
+                <% image_url = car.images.present? ? car.images.split(",").first : nil %>
+                <%= image_tag(image_url || "placeholder.jpg", class: "card-img-top", alt: car.make) %>
+                <div class="card-body text-center">
+                  <h6 class="card-title mb-1 fw-bold"><%= car.make %> <%= car.model %></h6>
+                </div>
+              </div>
+            <% end %>
           </div>
         <% end %>
       </div>
-    <% end %>
-  </div>
-</div>
-
+    </div>
   </div>
 </div>

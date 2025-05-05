@@ -1,0 +1,35 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: comments
+#
+#  id         :bigint           not null, primary key
+#  content    :text
+#  rating     :integer
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  car_id     :bigint           not null
+#  user_id    :bigint           not null
+#
+# Indexes
+#
+#  index_comments_on_car_id   (car_id)
+#  index_comments_on_user_id  (user_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (car_id => cars.id)
+#  fk_rails_...  (user_id => users.id)
+#
+one:
+  user: one
+  car: one
+  content: MyText
+  rating: 1
+
+two:
+  user: two
+  car: two
+  content: MyText
+  rating: 1

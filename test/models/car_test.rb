@@ -10,6 +10,7 @@
 #  model      :string
 #  payload    :float
 #  price      :float
+#  purchased  :boolean          default(FALSE)
 #  quantity   :integer
 #  range      :float
 #  year       :integer

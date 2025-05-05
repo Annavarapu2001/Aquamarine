@@ -1,0 +1,28 @@
+<h1>Your Shipping Addresses</h1>
+
+<%= link_to "Add New Address", new_shipping_address_path, class: "btn btn-primary mb-4" %>
+
+<% if @shipping_addresses.any? %>
+  <div class="list-group">
+    <% @shipping_addresses.each do |address| %>
+      <div class="list-group-item mb-3">
+        <p>
+          <strong><%= address.street %></strong><br>
+          <%= address.city %>, <%= address.zipCode %><br>
+          <%= address.country %>
+        </p>
+
+        <div class="d-flex gap-2">
+          <%= link_to "Edit", edit_shipping_address_path(address), class: "btn btn-sm btn-warning" %>
+         <%= button_to "Delete", shipping_address_path(address),
+              method: :delete,
+              data: { confirm: "Are you sure?" },
+              class: "btn btn-sm btn-danger" %>
+
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p class="text-muted">No shipping addresses found.</p>
+<% end %>
