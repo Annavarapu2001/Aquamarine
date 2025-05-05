@@ -5,8 +5,15 @@
       <h5><%= event.title %></h5>
       <p><%= event.description %></p>
       <p><strong>Date:</strong> <%= event.date %> | <strong>Location:</strong> <%= event.location %></p>
-      <%= button_to "Approve", approve_admin_event_path(event), method: :patch, class: "btn btn-success btn-sm" %>
-      <%= button_to "Reject", reject_admin_event_path(event), method: :patch, class: "btn btn-danger btn-sm", data: { confirm: "Are you sure?" } %>
+
+      <div class="d-flex gap-2 align-items-center">
+        <%= form_with url: reject_admin_event_path(event), method: :patch, local: true, class: "d-flex gap-2 align-items-center" do |form| %>
+          <%= form.text_field :rejection_reason, placeholder: "Reason for rejection", class: "form-control form-control-sm", required: true %>
+          <%= form.submit "Reject", class: "btn btn-danger btn-sm" %>
+        <% end %>
+
+        <%= button_to "Approve", approve_admin_event_path(event), method: :patch, class: "btn btn-success btn-sm" %>
+      </div>
     </div>
   <% end %>
 <% else %>
@@ -33,7 +40,7 @@
       <h5><%= event.title %></h5>
       <p><%= event.description %></p>
       <p><strong>Date:</strong> <%= event.date %> | <strong>Location:</strong> <%= event.location %></p>
-      <p><strong>Reason:</strong> <%= event.rejection_reason.presence || "N/A" %></p>
+      <p><strong>Reason:</strong> <%= event.rejection_reason.presence || "Not provided" %></p>
     </div>
   <% end %>
 <% else %>
