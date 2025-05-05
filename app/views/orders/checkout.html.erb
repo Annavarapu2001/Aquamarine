@@ -1,45 +1,63 @@
-<%= form_with model: @order, url: orders_path, method: :post, local: true do |f| %>
-
-    <h2 class="mb-4">Checkout</h2>
-  
-    <div class="mb-3">
-      <%= f.label :shipping_address, "Shipping Address" %>
-      <%= f.text_field :shipping_address, class: "form-control" %>
-    </div>
-  
-    <h4>Payment Details</h4>
-    <div class="mb-3">
-      <%= f.label :card_name, "Name on Card" %>
-      <%= f.text_field :card_name, class: "form-control" %>
-    </div>
-  
-    <div class="mb-3">
-      <%= f.label :card_number, "Card Number" %>
-      <%= f.text_field :card_number, class: "form-control" %>
-    </div>
-  
-    <div class="row">
-      <div class="col-md-6 mb-3">
-        <%= f.label :cvv, "CVV" %>
-        <%= f.text_field :cvv, class: "form-control" %>
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="w-100" style="max-width: 720px;">
+    <%= form_with model: @order, url: orders_path, method: :post, local: true do |f| %>
+      <h2 class="mb-4"><i class="bi bi-credit-card"></i> Checkout</h2>
+ 
+      <!-- 🚚 Shipping Address -->
+      <div class="mb-4">
+        <h5 class="mb-2">Shipping Address</h5>
+ 
+        <% if current_user.shipping_addresses.any? %>
+          <%= f.label :shipping_address_id, "Select a saved address" %>
+          <%= f.collection_select :shipping_address_id, current_user.shipping_addresses, :id, :full_address,
+                prompt: "Choose one...", class: "form-select mb-2" %>
+          <div class="form-text mb-2">
+            Or <%= link_to "add a new address", new_shipping_address_path %>
+          </div>
+        <% else %>
+          <p class="text-muted">You have no saved addresses.
+            <%= link_to "Add one here", new_shipping_address_path %>.
+          </p>
+        <% end %>
       </div>
-      <div class="col-md-6 mb-3">
-        <%= f.label :expiry_date, "Expiry Date (MM/YY)" %>
-        <%= f.text_field :expiry_date, class: "form-control" %>
+ 
+      <!-- 💳 Payment Section -->
+      <h5 class="mb-3">Payment Details</h5>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <%= f.label :card_name, "Name on Card" %>
+          <%= f.text_field :card_name, class: "form-control", required: true %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :card_number, "Card Number" %>
+          <%= f.text_field :card_number, class: "form-control", required: true %>
+        </div>
       </div>
-    </div>
-  
-    <div class="mb-3">
-      <%= f.label :payment_method, "Payment Method" %>
-      <%= f.text_field :payment_method, class: "form-control" %>
-    </div>
-  
-    <div class="mb-3">
-      <%= f.label :total_amount, "Total Amount" %>
-      <%= f.text_field :total_amount, class: "form-control", value: @order.total_amount  %>
-    </div>
-  
-    <%= f.submit "Confirm Order", class: "btn btn-success" %>
-
-
-  <% end %>
+ 
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <%= f.label :cvv, "CVV" %>
+          <%= f.text_field :cvv, class: "form-control", required: true %>
+        </div>
+        <div class="col-md-6">
+          <%= f.label :expiry_date, "Expiry Date (MM/YY)" %>
+          <%= f.text_field :expiry_date, class: "form-control", required: true %>
+        </div>
+      </div>
+ 
+      <div class="mb-3">
+        <%= f.label :payment_method, "Payment Method (e.g. Visa, MasterCard)" %>
+        <%= f.text_field :payment_method, class: "form-control", required: true %>
+      </div>
+ 
+      <!-- 💰 Total -->
+      <div class="mb-4">
+        <%= f.label :total_amount, "Total Amount" %>
+        <%= f.text_field :total_amount, class: "form-control", value: @order.total_amount, readonly: true %>
+      </div>
+ 
+      <!-- ✅ Submit -->
+      <%= f.submit "Confirm Order", class: "btn btn-success w-100 py-2" %>
+    <% end %>
+  </div>
+</div>
