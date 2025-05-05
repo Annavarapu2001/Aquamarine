@@ -9,6 +9,7 @@
 #  method_type    :string
 #  created_at     :datetime         not null
 #  updated_at     :datetime         not null
+#  order_id       :integer
 #  user_id        :bigint           not null
 #
 # Indexes
@@ -22,4 +23,5 @@
 class PaymentMethod < ApplicationRecord
   belongs_to :user
   has_many :purchases
+  belongs_to :order, optional: true
 end

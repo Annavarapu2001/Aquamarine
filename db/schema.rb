@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
+ActiveRecord::Schema[7.1].define(version: 2025_05_05_024714) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -56,6 +56,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
     t.string "fuel_type"
     t.integer "quantity"
     t.bigint "user_id"
+    t.boolean "purchased", default: false
     t.index ["user_id"], name: "index_cars_on_user_id"
   end
 
@@ -76,6 +77,17 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
     t.index ["user_id"], name: "index_carts_on_user_id"
   end
 
+  create_table "comments", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "car_id", null: false
+    t.text "content"
+    t.integer "rating"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["car_id"], name: "index_comments_on_car_id"
+    t.index ["user_id"], name: "index_comments_on_user_id"
+  end
+
   create_table "events", force: :cascade do |t|
     t.string "title"
     t.text "description"
@@ -87,7 +99,10 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
     t.datetime "updated_at", null: false
     t.text "rejection_reason"
     t.datetime "approved_at"
+    t.boolean "voting_closed"
+    t.bigint "winning_car_id"
     t.index ["user_id"], name: "index_events_on_user_id"
+    t.index ["winning_car_id"], name: "index_events_on_winning_car_id"
   end
 
   create_table "feedbacks", force: :cascade do |t|
@@ -101,6 +116,16 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
     t.index ["event_id"], name: "index_feedbacks_on_event_id"
     t.index ["purchase_id"], name: "index_feedbacks_on_purchase_id"
     t.index ["user_id"], name: "index_feedbacks_on_user_id"
+  end
+
+  create_table "order_items", force: :cascade do |t|
+    t.bigint "order_id", null: false
+    t.bigint "car_id", null: false
+    t.integer "quantity"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["car_id"], name: "index_order_items_on_car_id"
+    t.index ["order_id"], name: "index_order_items_on_order_id"
   end
 
   create_table "orders", force: :cascade do |t|
@@ -118,6 +143,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
     t.string "payment_method"
     t.datetime "order_date"
     t.bigint "car_id"
+    t.integer "shipping_address_id"
     t.index ["car_id"], name: "index_orders_on_car_id"
     t.index ["user_id"], name: "index_orders_on_user_id"
   end
@@ -130,6 +156,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
     t.string "cvv"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "order_id"
     t.index ["user_id"], name: "index_payment_methods_on_user_id"
   end
 
@@ -146,6 +173,16 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
     t.index ["payment_method_id"], name: "index_purchases_on_payment_method_id"
     t.index ["shipping_address_id"], name: "index_purchases_on_shipping_address_id"
     t.index ["user_id"], name: "index_purchases_on_user_id"
+  end
+
+  create_table "ratings", force: :cascade do |t|
+    t.integer "score"
+    t.bigint "user_id", null: false
+    t.bigint "car_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["car_id"], name: "index_ratings_on_car_id"
+    t.index ["user_id"], name: "index_ratings_on_user_id"
   end
 
   create_table "registrations", force: :cascade do |t|
@@ -167,6 +204,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
     t.string "country"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "order_id"
     t.index ["user_id"], name: "index_shipping_addresses_on_user_id"
   end
 
@@ -219,10 +257,15 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
   add_foreign_key "cart_items", "cars"
   add_foreign_key "cart_items", "carts"
   add_foreign_key "carts", "users"
+  add_foreign_key "comments", "cars"
+  add_foreign_key "comments", "users"
+  add_foreign_key "events", "cars", column: "winning_car_id"
   add_foreign_key "events", "users"
   add_foreign_key "feedbacks", "events"
   add_foreign_key "feedbacks", "purchases"
   add_foreign_key "feedbacks", "users"
+  add_foreign_key "order_items", "cars"
+  add_foreign_key "order_items", "orders"
   add_foreign_key "orders", "cars"
   add_foreign_key "orders", "users"
   add_foreign_key "payment_methods", "users"
@@ -230,6 +273,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_04_052732) do
   add_foreign_key "purchases", "payment_methods"
   add_foreign_key "purchases", "shipping_addresses"
   add_foreign_key "purchases", "users"
+  add_foreign_key "ratings", "cars"
+  add_foreign_key "ratings", "users"
   add_foreign_key "registrations", "cars"
   add_foreign_key "registrations", "events"
   add_foreign_key "registrations", "users"

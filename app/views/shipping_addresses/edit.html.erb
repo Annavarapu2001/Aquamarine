@@ -1,0 +1,21 @@
+<h1>Edit Shipping Address</h1>
+
+<%= form_with model: @shipping_address, local: true do |form| %>
+  <div class="mb-3">
+    <%= form.label :street %>
+    <%= form.text_field :street, class: "form-control" %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :city %>
+    <%= form.text_field :city, class: "form-control" %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :zipCode %>
+    <%= form.text_field :zipCode, class: "form-control" %>
+  </div>
+  <div class="mb-3">
+    <%= form.label :country %>
+    <%= form.text_field :country, class: "form-control" %>
+  </div>
+  <%= form.submit "Update", class: "btn btn-primary" %>
+<% end %>

@@ -30,9 +30,15 @@ class Vote < ApplicationRecord
   belongs_to :user
   belongs_to :event
   belongs_to :car
-  belongs_to :registration
- 
+
+  validate :cannot_vote_own_car
   validates :user_id, uniqueness: { scope: :event_id, message: "has already voted for this event" }
+  private
+
+  def cannot_vote_own_car
+    if car.user_id == user_id
+      errors.add(:base, "You cannot vote for your own car.")
+    end
+  end
 end
- 
- 
+

@@ -30,16 +30,19 @@ class User < ApplicationRecord
   has_one :cart
   has_one :wishlist
   has_many :purchases
-  has_many :shipping_addresses
+  has_many :shipping_addresses, dependent: :destroy
   has_many :payment_methods
   has_many :feedbacks
   has_many :event_registrations
   has_many :event_votes
   has_many :orders
+  
   has_many :events
   has_many :registrations
   has_many :cars
   has_many :votes
+  has_many :comments, dependent: :destroy
+  has_many :purchased_cars, through: :order_items, source: :car
 end
 
 

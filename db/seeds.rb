@@ -6,7 +6,16 @@ users = User.create!([
   { username: "mgoli", email: "mgoli@gmail.com", password: "abc123", admin: true } # Admin
 ])
 
-
+users.each do |user_data|
+  user = User.find_or_initialize_by(email: user_data[:email])
+  unless user.persisted?
+    user.assign_attributes(user_data)
+    user.save!
+    puts "✅ Created user: #{user.email}"
+  else
+    puts "⏩ Skipped existing user: #{user.email}"
+  end
+end
 # === CARS ===
 Car.create!([
   {

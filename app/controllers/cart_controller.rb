@@ -41,4 +41,7 @@ class CartController < ApplicationController
  
     redirect_to cart_path
   end
+
 end
+  # ✅ Clear the cart
+  cart.cart_items.destroy_all
