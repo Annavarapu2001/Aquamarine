@@ -20,6 +20,7 @@ class Admin::EventsController < ApplicationController
     redirect_to admin_events_path, alert: "Event rejected."
   end
  
+ 
   def rejected
     @rejected_events = Event.rejected.order(created_at: :desc)
     render :rejected

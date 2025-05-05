@@ -10,6 +10,7 @@
 #  model      :string
 #  payload    :float
 #  price      :float
+#  purchased  :boolean          default(FALSE)
 #  quantity   :integer
 #  range      :float
 #  year       :integer
@@ -32,5 +33,9 @@ class Car < ApplicationRecord
     has_many :purchases
     has_many :event_registrations
     has_many :event_votes
+    has_many :order_items
     belongs_to :user, optional: true
-end
+    has_many :comments, dependent: :destroy
+    has_many :ratings, dependent: :destroy
+    scope :purchased, -> { where(purchased: true) }
+  end
