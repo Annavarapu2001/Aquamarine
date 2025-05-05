@@ -41,6 +41,6 @@ class ShippingAddressesController < ApplicationController
   end
 
   def shipping_address_params
-    params.require(:shipping_address).permit(:street, :city, :zip_code, :country)
+    params.require(:shipping_address).permit(:street, :city, :zipCode, :country)
   end
 end
