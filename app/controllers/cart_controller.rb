@@ -41,7 +41,10 @@ class CartController < ApplicationController
  
     redirect_to cart_path
   end
-
+  def clear_cart
+    cart = current_user.cart
+    cart.cart_items.destroy_all
+    redirect_to cart_path, notice: "Cart cleared successfully."
+  end
+  
 end
-  # ✅ Clear the cart
-  cart.cart_items.destroy_all
