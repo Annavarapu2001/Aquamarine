@@ -25,12 +25,10 @@
  
 class Event < ApplicationRecord
     has_many :votes
-   
     has_many :registrations
     has_many :cars, through: :registrations
     belongs_to :user
-   
     enum status: { pending: 0, approved: 1, rejected: 2 }
-   
+
     scope :upcoming, -> { approved.where('date >= ?', Date.today).order(date: :asc) }
-  end
+end
