@@ -1,24 +1,24 @@
 <div class="container mt-5">
   <h2 class="mb-4"><i class="bi bi-box-seam"></i> Order History</h2>
-
+ 
   <% @orders.each do |order| %>
     <div class="card mb-4 shadow-sm">
       <div class="card-body">
         <h5 class="fw-bold">Order #<%= order.id %></h5>
         <p><strong>Placed On:</strong> <%= order.created_at.strftime("%B %d, %Y") %></p>
         <p><strong>Total:</strong> ₹<%= number_to_currency(order.total_amount, unit: "", precision: 0) %></p>
-
+ 
         <hr>
-
+ 
         <% order.order_items.includes(:car).each do |item| %>
           <% car = item.car or next %>
           <% existing = car.comments.find_by(user: current_user) %>
-
+ 
           <div class="mb-4">
             <h6>
               <%= link_to "#{car.make} #{car.model}", car_path(car), class: "fw-bold text-decoration-none" %>
             </h6>
-
+ 
             <% if existing %>
               <p><strong>Your Rating:</strong> ⭐ <%= existing.rating %> / 5</p>
               <p><strong>Your Comment:</strong> <%= existing.content %></p>
