@@ -1,17 +1,17 @@
-<h1>Leave Feedback</h1>
-
-<%= form_with model: @feedback, local: true do |form| %>
-  <%= form.label :event_id, "Event (optional)" %>
-  <%= form.collection_select :event_id, @events, :id, :title, include_blank: true %>
-
-  <%= form.label :purchase_id, "Purchase (optional)" %>
-  <%= form.collection_select :purchase_id, @purchases, :id, :id, include_blank: true %>
-
-  <%= form.label :rating %>
-  <%= form.number_field :rating, in: 1..5, step: 1 %>
-
-  <%= form.label :comment %>
-  <%= form.text_area :comment %>
-
-  <%= form.submit "Submit Feedback", class: "btn btn-success mt-2" %>
-<% end %>
+<h1>Event Feedbacks</h1>
+ 
+ 
+<% @feedbacks_by_event.each do |event, feedbacks| %>
+    <h3><%= event.title %></h3>
+    <ul>
+      <% feedbacks.each do |feedback| %>
+        <li id="feedback-<%= feedback.id %>">
+          <strong><%= feedback.user.username %>:</strong> <%= feedback.comment %>
+ 
+          <%= form_with url: admin_feedback_path(feedback), method: :delete, local: true do %>
+            <%= submit_tag "Delete", class: "btn btn-sm btn-outline-danger", data: { confirm: "Are you sure?" } %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
