@@ -25,7 +25,6 @@
 #
 class Feedback < ApplicationRecord
     belongs_to :user
-    belongs_to :event, optional: true
-    belongs_to :purchase, optional: true
+    belongs_to :event
     validates :comment, presence: true
-end
+  end

@@ -20,11 +20,22 @@
 #  fk_rails_...  (car_id => cars.id)
 #  fk_rails_...  (user_id => users.id)
 #
+
 class Comment < ApplicationRecord
   belongs_to :user
   belongs_to :car
-validates :content, presence: true
-validates :user_id, uniqueness: { scope: :car_id, message: "You already left a review for this car." }
 
-validates :rating, inclusion: { in: 1..5 }
+  validates :rating,  presence: true, inclusion: { in: 1..5 }
+  validates :content, presence: true
+
+  # Ensure only buyers can review
+  validate :user_must_have_purchased_car
+
+  private
+
+  def user_must_have_purchased_car
+    unless user.order_items.exists?(car_id: car_id)
+      errors.add(:base, "You can only review cars you’ve purchased")
+    end
+  end
 end

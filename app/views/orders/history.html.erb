@@ -1,60 +1,46 @@
 <div class="container mt-5">
   <h2 class="mb-4"><i class="bi bi-box-seam"></i> Order History</h2>
- 
+
   <% @orders.each do |order| %>
     <div class="card mb-4 shadow-sm">
       <div class="card-body">
         <h5 class="fw-bold">Order #<%= order.id %></h5>
         <p><strong>Placed On:</strong> <%= order.created_at.strftime("%B %d, %Y") %></p>
-        <p><strong>Total:</strong> $<%= order.total_amount %></p>
- 
-        <!-- 🚚 Shipping Address -->
-        <% if order.shipping_address.present? %>
-          <p><strong>Shipping Address:</strong> <%= order.shipping_address.full_address %></p>
-        <% else %>
-          <p class="text-muted">Shipping address not available.</p>
-        <% end %>
- 
-        <!-- 💳 Payment Method -->
-        <% if order.payment_method.present? %>
-        <p><strong>Payment Method:</strong> <%= order.payment_method %></p>
-      <% else %>
-        <p class="text-muted">Payment method not provided.</p>
-      <% end %>
- 
+        <p><strong>Total:</strong> ₹<%= number_to_currency(order.total_amount, unit: "", precision: 0) %></p>
+
         <hr>
- 
-        <!-- 🚗 Cars in Order -->
+
         <% order.order_items.includes(:car).each do |item| %>
-          <% car = item.car %>
-          <% next unless car %>
- 
+          <% car = item.car or next %>
+          <% existing = car.comments.find_by(user: current_user) %>
+
           <div class="mb-4">
-            <h6><%= link_to "#{car.make} #{car.model}", car_path(car), class: "text-decoration-none fw-bold" %></h6>
-            <p><strong>Quantity:</strong> <%= item.quantity %></p>
- 
-            <% user_comment = car.comments.find_by(user_id: current_user.id) %>
- 
-            <p><strong>Rating:</strong> <%= user_comment&.rating ? "#{user_comment.rating} / 5" : "Not rated yet" %></p>
-            <p><strong>Comment:</strong> <%= user_comment&.content.presence || "No comment yet." %></p>
- 
-            <% if user_comment %>
+            <h6>
+              <%= link_to "#{car.make} #{car.model}", car_path(car), class: "fw-bold text-decoration-none" %>
+            </h6>
+
+            <% if existing %>
+              <p><strong>Your Rating:</strong> ⭐ <%= existing.rating %> / 5</p>
+              <p><strong>Your Comment:</strong> <%= existing.content %></p>
               <div class="d-flex gap-2">
-                <%= link_to "Edit", edit_car_comment_path(car, user_comment), class: "btn btn-sm btn-outline-primary" %>
-                <%= link_to "Delete", car_comment_path(car, user_comment), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-outline-danger" %>
+                <%= link_to "Edit", main_app.edit_car_comment_path(car, existing), class: "btn btn-sm btn-outline-primary" %>
+                <%= link_to "Delete", main_app.car_comment_path(car, existing), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-outline-danger" %>
               </div>
             <% else %>
-              <!-- New Comment Form -->
-              <%= form_with(model: [car, Comment.new], local: true) do |f| %>
-                <div class="mb-2">
-                  <%= f.label :rating, "Rating (1–5)", class: "form-label" %>
-                  <%= f.number_field :rating, in: 1..5, class: "form-control", required: true %>
+              <%= form_with model: [car, Comment.new], local: true do |f| %>
+                <div class="row g-2 align-items-end mt-2">
+                  <div class="col-auto">
+                    <%= f.label :rating, "Rating", class: "form-label" %>
+                    <%= f.number_field :rating, in: 1..5, class: "form-control", required: true %>
+                  </div>
+                  <div class="col">
+                    <%= f.label :content, "Comment", class: "form-label" %>
+                    <%= f.text_field :content, class: "form-control", placeholder: "Write your review…" %>
+                  </div>
+                  <div class="col-auto">
+                    <%= f.submit "Post Review", class: "btn btn-sm btn-primary" %>
+                  </div>
                 </div>
-                <div class="mb-2">
-                  <%= f.label :content, "Comment", class: "form-label" %>
-                  <%= f.text_area :content, rows: 2, class: "form-control" %>
-                </div>
-                <%= f.submit "Post Review", class: "btn btn-sm btn-primary" %>
               <% end %>
             <% end %>
           </div>
@@ -63,4 +49,3 @@
     </div>
   <% end %>
 </div>
- 

@@ -38,6 +38,6 @@ class CarsController < ApplicationController
   end
  
   def show
-    @car = Car.find(params[:id])
+    @car = Car.includes(comments: :user).find(params[:id])
   end
 end
