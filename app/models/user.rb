@@ -32,11 +32,11 @@ class User < ApplicationRecord
   has_many :purchases
   has_many :shipping_addresses, dependent: :destroy
   has_many :payment_methods
-  has_many :feedbacks
+  has_many :feedbacks, dependent: :destroy
   has_many :event_registrations
   has_many :event_votes
   has_many :orders
-  
+  has_many :order_items, through: :orders
   has_many :events
   has_many :registrations
   has_many :cars
