@@ -1,0 +1,17 @@
+<h1>Event Feedbacks</h1>
+ 
+ 
+<% @feedbacks_by_event.each do |event, feedbacks| %>
+    <h3><%= event.title %></h3>
+    <ul>
+      <% feedbacks.each do |feedback| %>
+        <li id="feedback-<%= feedback.id %>">
+          <strong><%= feedback.user.username %>:</strong> <%= feedback.comment %>
+ 
+          <%= form_with url: admin_feedback_path(feedback), method: :delete, local: true do %>
+            <%= submit_tag "Delete", class: "btn btn-sm btn-outline-danger", data: { confirm: "Are you sure?" } %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
