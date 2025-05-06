@@ -1,10 +1,10 @@
 class EventsController < ApplicationController
   before_action :authenticate_user!, except: [:index, :show]
-
+ 
   def index
     @events = Event.approved.where("date >= ?", Date.today).order(date: :asc)
   end
-
+ 
   def new
     @feedback = Feedback.new
     @events = Event.where(voting_closed: true).where.not(winning_car_id: nil)
@@ -29,7 +29,7 @@ class EventsController < ApplicationController
     @events = Event.where(voting_closed: true).where.not(winning_car_id: nil).includes(:winning_car => :user).order(date: :desc)
   end
   private
-
+ 
   def event_params
     params.require(:event).permit(:title, :description, :date, :location)
   end

@@ -8,7 +8,7 @@
 #  created_at  :datetime         not null
 #  updated_at  :datetime         not null
 #  event_id    :bigint           not null
-#  purchase_id :bigint           not null
+#  purchase_id :bigint
 #  user_id     :bigint           not null
 #
 # Indexes
