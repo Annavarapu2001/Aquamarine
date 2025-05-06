@@ -6,9 +6,10 @@ class EventsController < ApplicationController
   end
  
   def new
-    @feedback = Feedback.new
-    @events = Event.where(voting_closed: true).where.not(winning_car_id: nil)
+    @event = current_user.events.build
+    @last_event = current_user.events.order(created_at: :desc).first
   end
+ 
   def create
     @event = current_user.events.build(event_params)
     @event.pending!
@@ -18,9 +19,7 @@ class EventsController < ApplicationController
       render :new
     end
   end
-  def completed
-    @completed_events = Event.where(voting_closed: true).where.not(winning_car_id: nil).includes(:feedbacks, :winning_car)
-  end
+ 
   def show
     @event = Event.find(params[:id])
     @registrations = @event.registrations.includes(:car, :user)
