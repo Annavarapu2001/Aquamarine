@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
     before_action :configure_permitted_parameters, if: :devise_controller?
+    before_action :load_completed_events_for_nav  # 👈
   
     protected
   
@@ -10,9 +11,14 @@ class ApplicationController < ActionController::Base
       end
     end
   
-    # Optional: Allow Devise strong params (if needed)
     def configure_permitted_parameters
       devise_parameter_sanitizer.permit(:sign_up, keys: [:admin])
+    end
+  
+    private
+  
+    def load_completed_events_for_nav
+      @completed_events = Event.completed
     end
   end
   

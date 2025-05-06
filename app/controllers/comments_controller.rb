@@ -1,60 +1,54 @@
 class CommentsController < ApplicationController
-    before_action :authenticate_user!
-    before_action :set_car
-    before_action :set_comment, only: [:edit, :update, :destroy]
-    before_action :check_purchase, only: [:create]
-    before_action :check_ownership, only: [:edit, :update, :destroy]
-  
-    def create
-      @comment = @car.comments.build(comment_params)
-      @comment.user = current_user
-  
-      if @comment.save
-        redirect_to @car, notice: "Your comment was posted."
-      else
-        redirect_to @car, alert: "Please fix the errors."
-      end
-    end
-  
-    def edit; end
-  
-    def update
-      if @comment.update(comment_params)
-        redirect_to @car, notice: "Your comment was updated."
-      else
-        render :edit, alert: "Update failed."
-      end
-    end
-  
-    def destroy
-      @comment.destroy
-      redirect_to @car, notice: "Your comment was deleted."
-    end
-  
-    private
-  
-    def set_car
-      @car = Car.find(params[:car_id])
-    end
-  
-    def set_comment
-      @comment = @car.comments.find(params[:id])
-    end
-  
-    def check_purchase
-      unless current_user.orders.joins(:order_items).exists?(car_id: @car.id)
-        redirect_to @car, alert: "You can only comment on cars you have purchased." and return
-      end
-    end
-  
-    def check_ownership
-      unless @comment.user == current_user
-        redirect_to @car, alert: "You can only modify your own comment."
-      end
-    end
-  
-    def comment_params
-      params.require(:comment).permit(:content, :rating)
+  before_action :authenticate_user!
+  before_action :set_car
+  before_action :ensure_purchased_car!
+  before_action :set_comment, only: [:edit, :update, :destroy]
+
+  def create
+    @comment = @car.comments.build(comment_params.merge(user: current_user))
+    if @comment.save
+      redirect_to order_history_path, notice: "Review posted!"
+    else
+      redirect_to order_history_path, alert: @comment.errors.full_messages.to_sentence
     end
   end
-  
+
+  def edit
+    # renders app/views/comments/edit.html.erb
+  end
+
+  def update
+    if @comment.update(comment_params)
+      redirect_to order_history_path, notice: "Review updated!"
+    else
+      render :edit
+    end
+  end
+
+  def destroy
+    @comment.destroy
+    redirect_to order_history_path, notice: "Review deleted."
+  end
+
+  private
+
+  def set_car
+    @car = Car.find(params[:car_id])
+  end
+
+  def set_comment
+    @comment = @car.comments.find(params[:id])
+    redirect_to order_history_path, alert: "Not your review." unless @comment.user == current_user
+  end
+
+  def ensure_purchased_car!
+    purchased = current_user.orders.joins(:order_items).where(order_items: { car_id: @car.id }).exists?
+    unless purchased
+      redirect_to order_history_path, alert: "You can only review cars you’ve purchased."
+    end
+  end
+
+  def comment_params
+    params.require(:comment).permit(:rating, :content)
+  end
+end

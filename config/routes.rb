@@ -5,42 +5,50 @@ Rails.application.routes.draw do
   # 🏠 Root path
   root "cars#index"
 
-  # 🚗 Public Resources
+  # 🛒 Public Resources
   resources :cars, only: [:index, :show] do
-    resources :comments, only: [:create]
+    resources :comments  # 📝 Reviews on cars (properly nested)
   end
-  resources :comments, only: [:create, :edit, :update, :destroy]
+
+  # 🎉 Events
   resources :events, only: [:index, :new, :create, :show] do
     collection do
-      get :winners  # 🏆 Route for winner listing page
+      get :winners           # winners_events_path
+      get :completed         # completed_events_path
     end
   end
-  resources :registrations, only: [:new, :create, :destroy]
+
+  # ✅ Unnested Feedbacks
+  resources :feedbacks, only: [:new, :create, :edit, :update, :destroy]
+
+  # 📝 Registrations and Votes
+  resources :registrations, only: [:new, :create]
   resources :votes, only: [:new, :create]
-  resources :feedbacks, only: [:new, :create]
-  resources :shipping_addresses, except: [:show]
 
   # 🛒 Cart Routes
-  get "/cart", to: "cart#index", as: "cart"
-  post "/cart/add_item", to: "cart#add_item", as: "add_item_cart"
-  delete "/cart/remove_item", to: "cart#remove_item", as: "remove_item_cart"
-  patch "/cart/update_quantity", to: "cart#update_quantity", as: "update_quantity_cart"
+  get    "/cart",                 to: "cart#index",           as: "cart"
+  post   "/cart/add_item",        to: "cart#add_item",        as: "add_item_cart"
+  delete "/cart/remove_item",     to: "cart#remove_item",     as: "remove_item_cart"
+  patch  "/cart/update_quantity", to: "cart#update_quantity", as: "update_quantity_cart"
 
   # 🌟 Wishlist Routes
-  get "/wishlist", to: "wishlist#index", as: "wishlist"
-  post "/wishlist/add_item", to: "wishlist#add_item", as: "add_item_wishlist"
-  post "/wishlist/move_to_cart", to: "wishlist#move_to_cart", as: "move_to_cart_wishlist"
-  delete "/wishlist/remove_item", to: "wishlist#remove_item", as: "remove_item_wishlist"
+  get    "/wishlist",               to: "wishlist#index",        as: "wishlist"
+  post   "/wishlist/add_item",      to: "wishlist#add_item",     as: "add_item_wishlist"
+  post   "/wishlist/move_to_cart",  to: "wishlist#move_to_cart", as: "move_to_cart_wishlist"
+  delete "/wishlist/remove_item",   to: "wishlist#remove_item",  as: "remove_item_wishlist"
 
-  # 💳 Orders, Payments
-  get "/checkout", to: "orders#checkout", as: "checkout"
-  post "/orders", to: "orders#create", as: "orders"
-  get "/order_history", to: "orders#history", as: "order_history"
+  # 💳 Orders, Shipping, Payment
+  get  "/checkout",        to: "orders#checkout",  as: "checkout"
+  post "/orders",          to: "orders#create",     as: "orders"
+  get  "/order_history",   to: "orders#history",    as: "order_history"
 
-  get "/payment/new", to: "payments#new", as: "new_payment"
-  post "/payment", to: "payments#create", as: "payments"
+  get  "/shipping_address/new", to: "shipping_addresses#new",    as: "new_shipping_address"
+  post "/shipping_address",     to: "shipping_addresses#create", as: "shipping_addresses"
 
-  # 👤 User Dashboard
+  get  "/payment/new", to: "payments#new",    as: "new_payment"
+  post "/payment",     to: "payments#create", as: "payments"
+
+  # 📊 User Dashboard
   get '/dashboard', to: 'dashboard#index', as: 'dashboard'
 
   # 🔧 Admin Namespace
@@ -49,12 +57,11 @@ Rails.application.routes.draw do
 
     resources :cars
     resources :orders, only: [:index]
-
-    resources :events do
+    resources :feedbacks, only: [:index, :destroy, :show]
+    resources :events, only: [:index] do
       member do
         patch :approve
         patch :reject
-        patch :end_voting   # ✅ Admin ends voting
       end
 
       collection do
@@ -72,7 +79,7 @@ Rails.application.routes.draw do
     end
   end
 
-  # 📡 API Namespace
+  # 🌐 Optional API namespace for mobile/frontend use
   namespace :api do
     namespace :v1 do
       resources :events, only: [:index, :show]
