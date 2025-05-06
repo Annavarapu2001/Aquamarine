@@ -1,17 +1,17 @@
 <h2>Completed Events</h2>
-
+ 
 <% @completed_events.each do |event| %>
   <div class="mb-4 p-3 border rounded bg-light">
     <h4><%= event.title %></h4>
-
+ 
     <p><strong>Winner:</strong> <%= event.winning_car.make %> <%= event.winning_car.model %></p>
-
+ 
     <h5 class="mt-3">Feedback:</h5>
     <% event.feedbacks.each do |feedback| %>
       <div class="mb-2 p-2 bg-white border rounded">
         <p><%= feedback.comment %></p>
         <small class="text-muted"><%= time_ago_in_words(feedback.created_at) %> ago</small>
-
+ 
         <% if feedback.user == current_user %>
           <div class="mt-1">
             <%= link_to "Edit", edit_feedback_path(feedback), class: "btn btn-sm btn-outline-primary" %>
@@ -20,11 +20,11 @@
         <% end %>
       </div>
     <% end %>
-
+ 
     <% if user_signed_in? %>
       <%= form_with(model: Feedback.new, url: feedbacks_path, local: true) do |f| %>
         <%= f.hidden_field :event_id, value: event.id %>
-
+ 
         <div class="mb-2">
           <%= f.text_area :comment, class: "form-control", placeholder: "Write your feedback..." %>
         </div>
@@ -33,3 +33,4 @@
     <% end %>
   </div>
 <% end %>
+ 

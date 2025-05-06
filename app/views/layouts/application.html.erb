@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
+ 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "custom", "data-turbo-track": "reload" %> <!-- ✅ Added custom stylesheet -->
     <%= javascript_importmap_tags %>
   </head>
-
+ 
   <body>
     <!-- 🔵 Navbar -->
     <nav class="navbar navbar-expand-lg navbar-light bg-light px-4">
@@ -18,13 +18,13 @@
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
         <span class="navbar-toggler-icon"></span>
       </button>
-
+ 
       <div class="collapse navbar-collapse" id="navbarContent">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
             <%= link_to "Home", root_path, class: "nav-link" %>
           </li>
-
+ 
           <% if user_signed_in? && !current_user.admin? %>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="eventsDropdown" role="button" data-bs-toggle="dropdown">
@@ -36,11 +36,11 @@
               <li><%= link_to "Register Car", new_registration_path, class: "dropdown-item" %></li>
               <li><%= link_to "Vote Cars", new_vote_path, class: "dropdown-item" %></li>
               <li><%= link_to "Completed Events", completed_events_path, class: "dropdown-item" %></li>
-              
+             
             </ul>
           </li>
         <% end %>
-
+ 
  <% if user_signed_in? && current_user.admin? %>
   <li class="nav-item dropdown">
     <a class="nav-link dropdown-toggle text-danger fw-semibold" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
@@ -55,19 +55,19 @@
     </ul>
   </li>
 <% end %>
-
+ 
         <!-- 🔍 Search and User -->
         <div class="d-flex justify-content-between align-items-center w-100">
           <% unless user_signed_in? && current_user.admin? %>
             <%= form_with url: cars_path, method: :get, local: true, class: "d-flex flex-grow-1 align-items-center me-3" do %>
               <%= text_field_tag :query, params[:query], placeholder: "Search cars...", class: "form-control form-control-sm me-2 w-75" %>
-
-
-
+ 
+ 
+ 
               <%= submit_tag "Go", class: "btn btn-sm btn-outline-primary" %>
             <% end %>
           <% end %>
-
+ 
           <% if user_signed_in? %>
             <div class="dropdown">
               <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown">
@@ -90,7 +90,7 @@
         </div>
       </div>
     </nav>
-
+ 
     <!-- 🔧 Page Content -->
     <main class="container-fluid px-0">
       <%= yield %>
