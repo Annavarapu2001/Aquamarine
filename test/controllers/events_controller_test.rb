@@ -1,20 +1,27 @@
-require "test_helper"
+require 'rails_helper'
 
-class EventsControllerTest < ActionDispatch::IntegrationTest
-<<<<<<< HEAD
-  test "should get new" do
-    get events_new_url
-    assert_response :success
+RSpec.describe EventsController, type: :controller do
+  let(:user) { create(:user) }
+  before { sign_in user }
+
+  describe "GET #index" do
+    it "returns a success response" do
+      get :index
+      expect(response).to be_successful
+    end
   end
 
-  test "should get create" do
-    get events_create_url
-    assert_response :success
+  describe "GET #show" do
+    it "returns a success response" do
+      get :show, params: {{ id: 1 }}
+      expect(response).to be_successful
+    end
   end
 
-  test "should get index" do
-    get events_index_url
-    assert_response :success
+  describe "POST #create" do
+    it "creates a new resource" do
+      post :create, params: {{ resource: {{ name: "Test" }} }}
+      expect(response).to be_redirect
+    end
   end
-=======
 end

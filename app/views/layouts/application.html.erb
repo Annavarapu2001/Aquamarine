@@ -2,95 +2,122 @@
 <html>
   <head>
     <title>App</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
- 
+
+    <!-- Rails styles -->
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-    <%= stylesheet_link_tag "custom", "data-turbo-track": "reload" %> <!-- ✅ Added custom stylesheet -->
+    <%= stylesheet_link_tag "custom", "data-turbo-track": "reload" %>
+
+    <!-- 💫 External Libraries -->
+    <%= stylesheet_link_tag "https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css", rel: "stylesheet" %>
+    <%= stylesheet_link_tag "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css", rel: "stylesheet" %>
+
     <%= javascript_importmap_tags %>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const banner = document.querySelector(".confetti-banner");
+        if (banner) {
+          banner.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = banner.getAttribute("href");
+
+            confetti({
+              particleCount: 200,
+              spread: 150,
+              origin: { y: 0.6 }
+            });
+
+            setTimeout(() => {
+              window.location.href = target;
+            }, 600);
+          });
+        }
+      });
+    </script>
   </head>
- 
+
   <body>
-    <!-- 🔵 Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-light px-4">
-      <a class="navbar-brand" href="/">🚗 CarHub</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-        <span class="navbar-toggler-icon"></span>
-      </button>
- 
-      <div class="collapse navbar-collapse" id="navbarContent">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <%= link_to "Home", root_path, class: "nav-link" %>
-          </li>
- 
-          <% if user_signed_in? && !current_user.admin? %>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="eventsDropdown" role="button" data-bs-toggle="dropdown">
-              Events
-            </a>
-            <ul class="dropdown-menu">
-              <li><%= link_to "Propose Event", new_event_path, class: "dropdown-item" %></li>
-              <li><%= link_to "Upcoming Events", events_path, class: "dropdown-item" %></li>
-              <li><%= link_to "Register Car", new_registration_path, class: "dropdown-item" %></li>
-              <li><%= link_to "Vote Cars", new_vote_path, class: "dropdown-item" %></li>
-              <li><%= link_to "Completed Events", completed_events_path, class: "dropdown-item" %></li>
-             
-            </ul>
-          </li>
-        <% end %>
- 
- <% if user_signed_in? && current_user.admin? %>
-  <li class="nav-item dropdown">
-    <a class="nav-link dropdown-toggle text-danger fw-semibold" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
-      Admin Panel
-    </a>
-    <ul class="dropdown-menu">
-      <li><%= link_to "Add New Car", new_admin_car_path, class: "dropdown-item" %></li>
-      <li><%= link_to "Manage Cars", admin_cars_path, class: "dropdown-item" %></li>
-      <li><%= link_to "Orders", admin_orders_path, class: "dropdown-item" %></li>
-      <li><%= link_to "Pending Events", admin_events_path, class: "dropdown-item" %></li>
-      <li><%= link_to "EventFeedbacks", admin_feedbacks_path, class: "nav-link" %></li>
-    </ul>
-  </li>
-<% end %>
- 
-        <!-- 🔍 Search and User -->
-        <div class="d-flex justify-content-between align-items-center w-100">
-          <% unless user_signed_in? && current_user.admin? %>
-            <%= form_with url: cars_path, method: :get, local: true, class: "d-flex flex-grow-1 align-items-center me-3" do %>
-              <%= text_field_tag :query, params[:query], placeholder: "Search cars...", class: "form-control form-control-sm me-2 w-75" %>
- 
- 
- 
-              <%= submit_tag "Go", class: "btn btn-sm btn-outline-primary" %>
+    <% unless devise_controller? %>
+      <!-- 🔵 Navbar -->
+      <nav class="navbar navbar-expand-lg navbar-light bg-light px-4">
+        <a class="navbar-brand fw-bold text-primary" href="/">🚗 CarHub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <%= link_to "Home", root_path, class: "nav-link" %>
+            </li>
+
+            <% if user_signed_in? && !current_user.admin? %>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="eventsDropdown" role="button" data-bs-toggle="dropdown">
+                  Events
+                </a>
+                <ul class="dropdown-menu">
+                  <li><%= link_to "Propose Event", new_event_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Upcoming Events", events_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Register Car", new_registration_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Vote Cars", new_vote_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Completed Events", completed_events_path, class: "dropdown-item" %></li>
+                </ul>
+              </li>
             <% end %>
-          <% end %>
- 
-          <% if user_signed_in? %>
-            <div class="dropdown">
-              <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown">
-                👋 <%= current_user.username || current_user.email %>
-              </button>
-              <ul class="dropdown-menu dropdown-menu-end">
-                <li><%= link_to "My Profile", edit_user_registration_path, class: "dropdown-item" %></li>
-                <li><%= link_to "Cart", cart_path, class: "dropdown-item" %></li>
-                <li><%= link_to "Wishlist", wishlist_path, class: "dropdown-item" %></li>
-                <li><%= link_to "Past Orders", order_history_path, class: "dropdown-item" %></li>
-                <li><%= link_to "Shipping Addresses", shipping_addresses_path, class: "dropdown-item" %></li>
-                <li><hr class="dropdown-divider"></li>
-                <li><%= link_to "Sign Out", destroy_user_session_path, method: :delete, class: "dropdown-item text-danger" %></li>
-              </ul>
-            </div>
-          <% else %>
-            <%= link_to "Sign In", new_user_session_path, class: "btn btn-outline-primary btn-sm me-2" %>
-            <%= link_to "Sign Up", new_user_registration_path, class: "btn btn-primary btn-sm" %>
-          <% end %>
+
+            <% if user_signed_in? && current_user.admin? %>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-danger fw-semibold" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown">
+                  Admin Panel
+                </a>
+                <ul class="dropdown-menu">
+                  <li><%= link_to "Add New Car", new_admin_car_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Manage Cars", admin_cars_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Orders", admin_orders_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Pending Events", admin_events_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Event Feedbacks", admin_feedbacks_path, class: "dropdown-item" %></li>
+                </ul>
+              </li>
+            <% end %>
+          </ul>
+
+          <!-- 🔍 Search and User -->
+          <div class="d-flex align-items-center w-100 justify-content-between">
+            <% unless user_signed_in? && current_user.admin? %>
+              <%= form_with url: cars_path, method: :get, local: true, class: "d-flex align-items-center flex-grow-1 me-3" do %>
+                <%= text_field_tag :query, params[:query], placeholder: "Search cars...", class: "form-control form-control-sm me-2 w-75" %>
+                <%= submit_tag "Go", class: "btn btn-sm btn-outline-primary" %>
+              <% end %>
+            <% end %>
+
+            <% if user_signed_in? %>
+              <div class="dropdown">
+                <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown">
+                  👋 <%= current_user.username || current_user.email %>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><%= link_to "My Profile", edit_user_registration_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Cart", cart_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Wishlist", wishlist_path, class: "dropdown-item" %></li>
+                  <li><%= link_to "Past Orders", order_history_path, class: "dropdown-item" %></li>
+                  <%= link_to "Shipping Addresses", shipping_addresses_path, class: "dropdown-item" %>
+                  <li><hr class="dropdown-divider"></li>
+                  <%= link_to "Sign Out", destroy_user_session_path, method: :delete, data: { turbo_method: :delete }, class: "dropdown-item text-danger" %>
+                </ul>
+              </div>
+            <% else %>
+              <%= link_to "Sign In", new_user_session_path, class: "btn btn-outline-primary btn-sm me-2" %>
+              <%= link_to "Sign Up", new_user_registration_path, class: "btn btn-primary btn-sm" %>
+            <% end %>
+          </div>
         </div>
-      </div>
-    </nav>
- 
+      </nav>
+    <% end %>
+
     <!-- 🔧 Page Content -->
     <main class="container-fluid px-0">
       <%= yield %>

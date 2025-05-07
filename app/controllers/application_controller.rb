@@ -11,8 +11,11 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  protected
+
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:admin])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:username])
+    devise_parameter_sanitizer.permit(:account_update, keys: [:username])
   end
 
   private
@@ -21,3 +24,4 @@ class ApplicationController < ActionController::Base
     @completed_events = Event.completed
   end
 end
+

@@ -27,9 +27,14 @@ one:
   car: one
   content: MyText
   rating: 1
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
 
 two:
   user: two
   car: two
   content: MyText
   rating: 1
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
+

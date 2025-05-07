@@ -28,8 +28,18 @@
 #
 one:
   user: one
+  car: one
   registration: one
+  registration_id: one
+  event: one
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
 
 two:
   user: two
-  registration: two
+  car: two
+   registration: two
+  registration_id: two
+  event: two
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>

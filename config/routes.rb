@@ -4,6 +4,8 @@ Rails.application.routes.draw do
 
   # 🏠 Root path
   root "cars#index"
+  resources :shipping_addresses
+  
 
   # 🛒 Public Resources
   resources :cars, only: [:index, :show] do
@@ -42,8 +44,8 @@ Rails.application.routes.draw do
   post "/orders",          to: "orders#create",     as: "orders"
   get  "/order_history",   to: "orders#history",    as: "order_history"
 
-  get  "/shipping_address/new", to: "shipping_addresses#new",    as: "new_shipping_address"
-  post "/shipping_address",     to: "shipping_addresses#create", as: "shipping_addresses"
+
+
 
   get  "/payment/new", to: "payments#new",    as: "new_payment"
   post "/payment",     to: "payments#create", as: "payments"

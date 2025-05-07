@@ -34,9 +34,29 @@
 one:
   user: one
   total_price: 9.99
-  status: MyString
+  total_amount: 9.99
+  status: "paid"
+  card_name: "Test User"
+  card_number: "4111111111111111"
+  cvv: "123"
+  expiry_date: "12/26"
+  shipping_address: "123 Test St"
+  payment_method: "card"
+  order_date: <%= Time.current %>
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
 
 two:
   user: two
   total_price: 9.99
-  status: MyString
+  total_amount: 9.99
+  status: "paid"
+  card_name: "Second User"
+  card_number: "4242424242424242"
+  cvv: "456"
+  expiry_date: "11/27"
+  shipping_address: "456 Demo Ave"
+  payment_method: "card"
+  order_date: <%= Time.current %>
+  created_at: <%= Time.current %>
+  updated_at: <%= Time.current %>
