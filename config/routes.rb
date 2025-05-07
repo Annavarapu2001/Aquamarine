@@ -1,5 +1,4 @@
-config/routes.rb
- 
+
 Rails.application.routes.draw do
   # 🔐 Devise Authentication
   devise_for :users
