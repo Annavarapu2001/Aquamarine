@@ -30,21 +30,17 @@ one:
   user: one
   name: MyString
   address: MyText
-  street: MyString
   city: MyString
   state: MyString
   zip: MyString
-  zipCode: MyString
   country: MyString
-
+ 
 two:
   user: two
   name: MyString
   address: MyText
-  street: MyString
   city: MyString
   state: MyString
   zip: MyString
-  zipCode: MyString
   country: MyString
 
