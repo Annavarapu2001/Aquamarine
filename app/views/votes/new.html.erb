@@ -1,44 +1,48 @@
-<h1 class="mb-4">Vote for a Car</h1>
-
-<%= form_with(model: @vote, local: true) do |form| %>
-  <% if @vote.errors.any? %>
-    <div class="alert alert-danger">
-      <ul>
-        <% @vote.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
+<div class="d-flex justify-content-center mt-5">
+  <div class="p-4 rounded shadow-lg bg-light" style="max-width: 600px; width: 100%;">
+    <h2 class="text-center mb-4">Vote for a Car</h2>
+ 
+    <%= form_with(model: @vote, local: true) do |form| %>
+      <% if @vote.errors.any? %>
+        <div class="alert alert-danger">
+          <ul class="mb-0">
+            <% @vote.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+ 
+      <% if @event.present? %>
+        <%= form.hidden_field :event_id, value: @event.id %>
+        <div class="mb-3">
+          <label class="form-label fw-semibold"><strong>Event:</strong></label>
+          <p class="form-control-plaintext"><%= @event.title %></p>
+        </div>
+      <% else %>
+        <div class="mb-3">
+          <%= form.label :event_id, "Event", class: "form-label fw-semibold" %>
+          <%= form.collection_select :event_id, Event.approved, :id, :title, { prompt: "Select Event" }, {
+            class: "form-select rounded-3 shadow-sm",
+            onchange: "window.location = '?event_id=' + this.value"
+          } %>
+        </div>
+      <% end %>
+ 
+      <div class="mb-3">
+        <% if @cars.present? %>
+          <%= form.label :car_id, "Car", class: "form-label fw-semibold" %>
+          <%= form.collection_select :car_id, @cars, :id, ->(car) {
+            "#{car.make} #{car.model} (#{car.user.username || car.user.email})"
+          }, { prompt: "Select Car" }, { class: "form-select rounded-3 shadow-sm" } %>
+        <% else %>
+          <p class="text-muted fst-italic">No eligible cars available to vote for this event.</p>
         <% end %>
-      </ul>
-    </div>
-  <% end %>
-
-  <!-- 🔸 Event Selection -->
-  <% if @event.present? %>
-    <%= form.hidden_field :event_id, value: @event.id %>
-    <div class="mb-3">
-      <label class="form-label"><strong>Event:</strong></label>
-      <p class="form-control-plaintext"><%= @event.title %></p>
-    </div>
-  <% else %>
-    <div class="mb-3">
-      <%= form.label :event_id, "Event" %>
-      <%= form.collection_select :event_id, Event.approved, :id, :title, { prompt: "Select Event" }, {
-        class: "form-select",
-        onchange: "window.location = '?event_id=' + this.value"
-      } %>
-    </div>
-  <% end %>
-
-  <!-- 🔸 Cars Dropdown -->
-  <div class="mb-3">
-    <% if @cars.present? %>
-      <%= form.label :car_id, "Car" %>
-      <%= form.collection_select :car_id, @cars, :id, ->(car) {
-        "#{car.make} #{car.model} (#{car.user.username || car.user.email})"
-      }, { prompt: "Select Car" }, { class: "form-select" } %>
-    <% else %>
-      <p class="text-muted fst-italic">No eligible cars available to vote for this event.</p>
+      </div>
+ 
+      <div class="d-grid">
+        <%= form.submit "Submit Vote", class: "btn btn-dark rounded-pill shadow-sm", disabled: @cars.blank? %>
+      </div>
     <% end %>
   </div>
-
-  <%= form.submit "Submit Vote", class: "btn btn-primary", disabled: @cars.blank? %>
-<% end %>
+</div>
