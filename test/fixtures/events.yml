@@ -35,9 +35,7 @@ one:
   location: MyString
   status: 1
   user: one
-  created_at: <%= Time.current %>
-  updated_at: <%= Time.current %>
-
+ 
 two:
   title: MyString
   description: MyText
@@ -45,6 +43,3 @@ two:
   location: MyString
   status: 1
   user: two
-  created_at: <%= Time.current %>
-  updated_at: <%= Time.current %>
-
