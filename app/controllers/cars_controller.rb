@@ -1,4 +1,7 @@
+app/controllers/cars_controller.rb
+ 
 class CarsController < ApplicationController
+  before_action :authenticate_user!
   def index
     @cars = Car.all
  
@@ -41,3 +44,4 @@ class CarsController < ApplicationController
     @car = Car.includes(comments: :user).find(params[:id])
   end
 end
+ 

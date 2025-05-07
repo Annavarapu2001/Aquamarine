@@ -25,7 +25,7 @@ class ShippingAddress < ApplicationRecord
   belongs_to :order, optional: true
   has_many :orders
   validates :street, :city, :zipCode, :country, presence: true
-
+ 
   def full_address
     [street, city, zipCode, country].compact.join(", ")
   end
