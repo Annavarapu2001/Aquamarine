@@ -29,17 +29,17 @@
 #  fk_rails_...  (user_id => users.id)
 #
 one:
-  orderID: MyString
+  orderID: "ORDER001"
   user: one
   car: one
   shipping_address: one
   payment_method: one
-  status: MyString
+  status: "delivered"
 
 two:
-  orderID: MyString
+  orderID: "ORDER002"
   user: two
   car: two
   shipping_address: two
   payment_method: two
-  status: MyString
+  status: "shipped"

@@ -1,7 +1,7 @@
 <h1 class="text-center mb-5 display-5 text-success fw-bold animate__animated animate__zoomIn">
   🏆 Past Competition Winners
 </h1>
- 
+
 <div class="container">
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
     <% @events.each do |event| %>
@@ -11,24 +11,24 @@
             <i class="bi bi-trophy-fill me-2 text-warning"></i>
             <%= event.title %>
           </div>
- 
           <div class="card-body d-flex flex-column justify-content-center px-4">
             <h5 class="text-center text-success fw-bold mb-2"><%= event.title %></h5>
- 
+
             <h5 class="card-title text-center text-warning fw-bold animate__animated animate__pulse animate__infinite mb-3">
               🚗 <%= event.winning_car.make %> <%= event.winning_car.model %>
             </h5>
- 
+
             <p class="text-muted text-center small mb-1">
               👤 Owner: <strong><%= event.winning_car.user.username || event.winning_car.user.email %></strong>
             </p>
- 
+
+
             <p class="text-center small text-dark">
               📅 <strong>Date:</strong> <%= event.date.strftime('%B %d, %Y') %><br>
               📍 <strong>Location:</strong> <%= event.location %>
             </p>
           </div>
- 
+
           <div class="card-footer text-center bg-light border-top-0">
             <span class="badge bg-warning-subtle border border-warning text-dark fs-6 px-3 py-2 rounded-pill shadow-sm">
               💰 Grand Prize: $1,000,000
@@ -39,7 +39,6 @@
     <% end %>
   </div>
 </div>
- 
 <!-- 🎉 Confetti Blast on Page Load -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script>
@@ -51,9 +50,10 @@
         spread: 160,
         origin: { y: 0.6 }
       });
- 
+
       // Remove ?show_confetti=true from the URL without reloading
       history.replaceState(null, null, window.location.pathname);
     }
   });
 </script>
+

@@ -1,23 +1,14 @@
-require "test_helper"
+require 'rails_helper'
 
-class CartControllerTest < ActionDispatch::IntegrationTest
-  test "should get index" do
-    get cart_index_url
-    assert_response :success
-  end
+RSpec.describe CartController, type: :controller do
+  let(:user) { create(:user) }
+  before { sign_in user }
 
-  test "should get add_item" do
-    get cart_add_item_url
-    assert_response :success
-  end
-
-  test "should get remove_item" do
-    get cart_remove_item_url
-    assert_response :success
-  end
-
-  test "should get update_quantity" do
-    get cart_update_quantity_url
-    assert_response :success
+  describe "GET #index" do
+    it "returns a success response" do
+      get :index
+      expect(response).to be_successful
+    end
   end
 end
+

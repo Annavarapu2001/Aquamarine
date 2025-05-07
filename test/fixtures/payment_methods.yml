@@ -24,14 +24,14 @@
 #
 one:
   user: one
-  method_type: MyString
-  cardNumber: MyString
-  expirationDate: MyString
-  cvv: MyString
+  method_type: "Credit Card"
+  cardNumber: "4111111111111111"
+  expirationDate: "12/26"
+  cvv: "123"
 
 two:
   user: two
-  method_type: MyString
-  cardNumber: MyString
-  expirationDate: MyString
-  cvv: MyString
+  method_type: "Debit Card"
+  cardNumber: "5500000000000004"
+  expirationDate: "11/25"
+  cvv: "456"

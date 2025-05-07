@@ -1,8 +1,13 @@
-require "test_helper"
+require 'rails_helper'
 
-class RemindersControllerTest < ActionDispatch::IntegrationTest
-  test "should get index" do
-    get reminders_index_url
-    assert_response :success
+RSpec.describe RemindersController, type: :controller do
+  let(:user) { create(:user) }
+  before { sign_in user }
+
+  describe "POST #create" do
+    it "creates a new resource" do
+      post :create, params: {{ resource: {{ name: "Test" }} }}
+      expect(response).to be_redirect
+    end
   end
 end

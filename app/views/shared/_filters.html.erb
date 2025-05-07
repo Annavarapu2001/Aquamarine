@@ -4,7 +4,7 @@
     div[style*="overflow-y: auto"]::-webkit-scrollbar {
       display: none;
     }
- 
+
     /* Clean, translucent inputs/selects */
     .form-control,
     .form-select,
@@ -16,7 +16,7 @@
       border-radius: 0.5rem !important;
       border: 1px solid rgba(0, 0, 0, 0.3);
     }
- 
+
     .btn,
     input[type="submit"],
     button {
@@ -27,18 +27,18 @@
       padding: 0.4rem 1rem;
       transition: background-color 0.2s ease;
     }
- 
+
     .btn:hover,
     input[type="submit"]:hover,
     button:hover {
       background-color: rgba(255, 255, 255, 0.85);
     }
- 
+
     label {
       color: #000 !important;
     }
   </style>
- 
+
   <%= form_with url: cars_path, method: :get, local: true do %>
  
     <!-- Fuel Type -->
@@ -58,7 +58,7 @@
       <label class="form-label">Year</label>
       <%= select_tag :year, options_for_select((2015..2024).to_a.reverse, selected: params[:year]), prompt: "Select", class: "form-select" %>
     </div>
- 
+
     <!-- Price -->
     <div class="mb-3">
       <label class="form-label">Price ($)</label>
@@ -85,7 +85,7 @@
         <%= number_field_tag :payload_max, params[:payload_max], placeholder: "Max", class: "form-control" %>
       </div>
     </div>
- 
+
     <!-- Sort By -->
     <div class="mb-4">
       <label class="form-label">Sort By</label>

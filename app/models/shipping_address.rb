@@ -3,9 +3,13 @@
 # Table name: shipping_addresses
 #
 #  id         :bigint           not null, primary key
+#  address    :string
 #  city       :string
 #  country    :string
+#  name       :string
+#  state      :string
 #  street     :string
+#  zip        :string
 #  zipCode    :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null

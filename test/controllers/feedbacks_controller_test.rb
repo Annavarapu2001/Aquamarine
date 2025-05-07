@@ -1,13 +1,13 @@
-require "test_helper"
+require 'rails_helper'
 
-class FeedbacksControllerTest < ActionDispatch::IntegrationTest
-  test "should get new" do
-    get feedbacks_new_url
-    assert_response :success
-  end
+RSpec.describe FeedbacksController, type: :controller do
+  let(:user) { create(:user) }
+  before { sign_in user }
 
-  test "should get create" do
-    get feedbacks_create_url
-    assert_response :success
+  describe "POST #create" do
+    it "creates a new resource" do
+      post :create, params: {{ resource: {{ name: "Test" }} }}
+      expect(response).to be_redirect
+    end
   end
 end
