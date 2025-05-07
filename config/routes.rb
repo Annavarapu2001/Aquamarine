@@ -6,7 +6,9 @@ Rails.application.routes.draw do
   # 🏠 Root path
   root "cars#index"
   resources :shipping_addresses
-
+ 
+   
+  
   # 🛒 Public Resources
   resources :cars, only: [:index, :show] do
     resources :comments  # 📝 Reviews on cars (properly nested)
@@ -24,7 +26,7 @@ Rails.application.routes.draw do
   resources :feedbacks, only: [:new, :create, :edit, :update, :destroy]
  
   # 📝 Registrations and Votes
-  resources :registrations, only: [:new, :create, :destroy]
+  resources :registrations, only: [:new, :create]
   resources :votes, only: [:new, :create]
  
   # 🛒 Cart Routes
@@ -43,7 +45,10 @@ Rails.application.routes.draw do
   get  "/checkout",        to: "orders#checkout",  as: "checkout"
   post "/orders",          to: "orders#create",     as: "orders"
   get  "/order_history",   to: "orders#history",    as: "order_history"
-
+ 
+ 
+ 
+ 
   get  "/payment/new", to: "payments#new",    as: "new_payment"
   post "/payment",     to: "payments#create", as: "payments"
  
