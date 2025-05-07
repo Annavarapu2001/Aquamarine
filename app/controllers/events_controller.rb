@@ -24,6 +24,7 @@ class EventsController < ApplicationController
     @event = Event.find(params[:id])
     @registrations = @event.registrations.includes(:car, :user)
   end
+  
   def winners
     @events = Event.where(voting_closed: true).where.not(winning_car_id: nil).includes(winning_car: :user).order(updated_at: :desc)
   end
