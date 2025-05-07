@@ -30,12 +30,11 @@ one:
   event: one
   comment: MyText
   rating: 1
- 
+
 
 two:
   user: two
   event: two
   comment: MyText
   rating: 1
-  
 

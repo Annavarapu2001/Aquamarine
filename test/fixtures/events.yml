@@ -42,5 +42,5 @@ two:
   date: 2025-05-01
   location: MyString
   status: 1
-  user: two Time.current %>
+  user: two
 
