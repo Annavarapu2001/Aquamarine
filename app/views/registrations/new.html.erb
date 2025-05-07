@@ -1,34 +1,27 @@
-<h2>Sign up</h2>
+<div class="d-flex justify-content-center mt-5">
+  <div class="p-4 rounded shadow-lg bg-light" style="max-width: 500px; width: 100%;">
+    <h2 class="text-center mb-4">Register Car for Event</h2>
  
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+    <%= form_with model: @registration, local: true do |form| %>
+      <div class="mb-3">
+        <%= form.label :event, class: "form-label fw-semibold" %>
+        <%= form.collection_select :event_id, @events, :id, :title, {}, { class: "form-select rounded-3 shadow-sm" } %>
+      </div>
  
-  <div class="field">
-    <%= f.label :username %><br />
-    <%= f.text_field :username, autofocus: true, autocomplete: "username" %>
+      <div class="mb-3">
+        <%= form.label :car, class: "form-label fw-semibold" %>
+        <% if @cars.any? %>
+          <%= form.collection_select :car_id, @cars, :id, :model, {}, { class: "form-select rounded-3 shadow-sm" } %>
+        <% else %>
+          <p class="text-danger fw-semibold bg-white border p-2 rounded shadow-sm">
+            ⚠️ You have no purchased cars eligible for registration.
+          </p>
+        <% end %>
+      </div>
+ 
+      <div class="d-grid">
+        <%= form.submit 'Register', class: "btn btn-dark px-4 py-2 rounded-pill shadow-sm", disabled: @cars.empty? %>
+      </div>
+    <% end %>
   </div>
- 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autocomplete: "email" %>
-  </div>
- 
-  <div class="field">
-    <%= f.label :password %>
-    <% if @minimum_password_length %>
-      <em>(<%= @minimum_password_length %> characters minimum)</em>
-    <% end %><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-  </div>
- 
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
-  </div>
- 
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
- 
-<%= render "devise/shared/links" %>
+</div>
