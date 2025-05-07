@@ -25,7 +25,7 @@ Rails.application.routes.draw do
   resources :feedbacks, only: [:new, :create, :edit, :update, :destroy]
  
   # 📝 Registrations and Votes
-  resources :registrations, only: [:new, :create]
+  resources :registrations, only: [:new, :create, :destroy]
   resources :votes, only: [:new, :create]
  
   # 🛒 Cart Routes
