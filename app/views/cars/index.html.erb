@@ -23,7 +23,7 @@
           <button type="button" data-bs-target="#winnerBannerCarousel" data-bs-slide-to="<%= index %>" class="<%= 'active' if index == 0 %>" aria-current="<%= 'true' if index == 0 %>" aria-label="Slide <%= index + 1 %>"></button>
         <% end %>
       </div>
-    
+
       <!-- 🖼️ Carousel Slides -->
       <div class="carousel-inner rounded winner-banner">
         <% winner_events.each_with_index do |event, index| %>
@@ -42,7 +42,7 @@
           </div>
         <% end %>
       </div>
-    
+
       <!-- ⬅️ ➡️ Carousel Controls -->
       <button class="carousel-control-prev" type="button" data-bs-target="#winnerBannerCarousel" data-bs-slide="prev">
         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -53,11 +53,12 @@
         <span class="visually-hidden">Next</span>
       </button>
     </div>
+
     
       <% end %>
    
 
-      
+
       <!-- 🚗 Car Cards (4 per row) -->
       <div class="row row-cols-1 row-cols-md-4 g-4">
         <% @cars.each do |car| %>
@@ -78,4 +79,3 @@
     </div>
   </div>
 </div>
- 

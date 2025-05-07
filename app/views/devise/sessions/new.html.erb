@@ -6,9 +6,11 @@
     </h1>
   </div>
 
+
   <!-- 🔐 Login Card -->
   <div class="card shadow p-4" style="max-width: 400px; width: 100%; border-radius: 1rem;">
     <h2 class="text-center text-primary mb-4">Log in</h2>
+
 
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
       <div class="mb-3">
@@ -38,3 +40,4 @@
     </div>
   </div>
 </div>
+

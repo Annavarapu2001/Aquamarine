@@ -40,19 +40,19 @@
   </style>
 
   <%= form_with url: cars_path, method: :get, local: true do %>
-
+ 
     <!-- Fuel Type -->
     <div class="mb-3">
       <label class="form-label">Fuel Type</label>
       <%= select_tag :fuel_type, options_for_select(["Petrol", "Diesel", "Electric", "Hybrid"], selected: params[:fuel_type]), prompt: "Select", class: "form-select" %>
     </div>
-
+ 
     <!-- Make -->
     <div class="mb-3">
       <label class="form-label">Make</label>
       <%= select_tag :make, options_for_select(Car.distinct.pluck(:make).sort, selected: params[:make]), prompt: "Select Make", class: "form-select" %>
     </div>
-
+ 
     <!-- Year -->
     <div class="mb-3">
       <label class="form-label">Year</label>
@@ -67,7 +67,7 @@
         <%= number_field_tag :price_max, params[:price_max], placeholder: "Max", class: "form-control" %>
       </div>
     </div>
-
+ 
     <!-- Ceiling -->
     <div class="mb-3">
       <label class="form-label">Ceiling (ft)</label>
@@ -76,7 +76,7 @@
         <%= number_field_tag :ceiling_max, params[:ceiling_max], placeholder: "Max", class: "form-control" %>
       </div>
     </div>
-
+ 
     <!-- Payload -->
     <div class="mb-4">
       <label class="form-label">Payload (lbs)</label>
@@ -97,12 +97,12 @@
           ["Oldest", "year_asc"]
         ], selected: params[:sort]), class: "form-select" %>
     </div>
-
+ 
     <!-- Buttons -->
     <div class="d-flex justify-content-between">
       <%= submit_tag "Apply Filters", class: "btn w-50 me-2 rounded-pill" %>
       <%= link_to "Reset", cars_path, class: "btn w-50 rounded-pill" %>
     </div>
-
+ 
   <% end %>
 </div>
