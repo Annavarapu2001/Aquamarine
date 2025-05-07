@@ -1,39 +1,67 @@
-<h1>Propose New Event</h1>
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+      <!-- 🔖 Page Title -->
+      <h2 class="mb-4 text-center fw-bold border-bottom pb-2">📅 Propose a New Event</h2>
  
-<%= form_with model: @event, local: true do |form| %>
-  <div class="mb-3">
-    <%= form.label :title %>
-    <%= form.text_field :title, class: "form-control" %>
-  </div>
+      <!-- 📬 Feedback for Last Event -->
+      <% if @last_event.present? %>
+        <% if @last_event.rejected? %>
+          <div class="alert alert-danger d-flex align-items-center">
+            <i class="bi bi-x-circle-fill me-2 fs-5"></i>
+            <div>
+              <strong>Rejected:</strong> Your last event "<strong><%= @last_event.title %></strong>" was not approved.
+              <br>
+              <strong>Reason:</strong> <%= @last_event.rejection_reason %>
+            </div>
+          </div>
+        <% elsif @last_event.approved? %>
+          <div class="alert alert-success d-flex align-items-center">
+            <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+            <div>
+              <strong>Approved:</strong> Your event "<strong><%= @last_event.title %></strong>" has been approved. Good luck!
+            </div>
+          </div>
+        <% end %>
+      <% end %>
  
-  <div class="mb-3">
-    <%= form.label :description %>
-    <%= form.text_area :description, class: "form-control" %>
-  </div>
+      <!-- 📝 Form -->
+      <div class="card shadow-sm rounded-4">
+        <div class="card-body p-4">
+          <%= form_with model: @event, local: true do |form| %>
+            <!-- Title -->
+            <div class="mb-3">
+              <%= form.label :title, class: "form-label fw-semibold" %>
+              <%= form.text_field :title, class: "form-control rounded-3 shadow-sm", placeholder: "Event title (e.g., Summer Car Fest)" %>
+            </div>
  
-  <div class="mb-3">
-    <%= form.label :date %>
-    <%= form.date_select :date, class: "form-control" %>
-  </div>
+            <!-- Description -->
+            <div class="mb-3">
+              <%= form.label :description, class: "form-label fw-semibold" %>
+              <%= form.text_area :description, rows: 4, class: "form-control rounded-3 shadow-sm", placeholder: "Describe your event..." %>
+            </div>
  
-  <div class="mb-3">
-    <%= form.label :location %>
-    <%= form.text_field :location, class: "form-control" %>
-  </div>
+            <!-- Date -->
+            <div class="mb-3">
+              <%= form.label :date, class: "form-label fw-semibold" %>
+              <div class="border rounded-3 px-2 py-1 bg-light d-inline-block shadow-sm">
+                <%= form.date_select :date, { start_year: Date.today.year, end_year: Date.today.year + 2 }, { class: "form-select d-inline w-auto border-0 bg-light" } %>
+              </div>
+            </div>
  
-  <%= form.submit 'Submit Proposal', class: "btn btn-primary" %>
-<% end %>
+            <!-- Location -->
+            <div class="mb-4">
+              <%= form.label :location, class: "form-label fw-semibold" %>
+              <%= form.text_field :location, class: "form-control rounded-3 shadow-sm", placeholder: "Location (e.g., LA Convention Center)" %>
+            </div>
  
-<% if @last_event.present? %>
-  <% if @last_event.rejected? %>
-    <div class="alert alert-danger mt-4">
-      ❌ Your last event "<strong><%= @last_event.title %></strong>" was rejected.
-      <br>
-      📩 <strong>Reason:</strong> <%= @last_event.rejection_reason %>
+            <!-- Submit -->
+            <div class="d-grid">
+              <%= form.submit '🚀 Submit Proposal', class: "btn btn-primary rounded-pill fw-semibold py-2 shadow-sm" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
     </div>
-  <% elsif @last_event.approved? %>
-    <div class="alert alert-success mt-4">
-      ✅ Your event "<strong><%= @last_event.title %></strong>" has been approved. All the best!
-    </div>
-  <% end %>
-<% end %>
+  </div>
+</div>
