@@ -1,2 +1,4 @@
-<h1>EventResults#index</h1>
-<p>Find me in app/views/event_results/index.html.erb</p>
+<h1>Event Results</h1>
+<% @events.each do |event| %>
+  <p><%= event.title %> - Winner: <%= event.winning_car_id || "TBD" %></p>
+<% end %>

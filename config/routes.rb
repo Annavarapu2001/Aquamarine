@@ -28,6 +28,9 @@ Rails.application.routes.draw do
   # 📝 Registrations and Votes
   resources :registrations, only: [:new, :create, :destroy]
   resources :votes, only: [:new, :create]
+  resources :event_results, only: [:index]
+  resources :users, only: [:show]
+
  
   # 🛒 Cart Routes
   get    "/cart",                 to: "cart#index",           as: "cart"
@@ -87,6 +90,8 @@ Rails.application.routes.draw do
   # 🌐 Optional API namespace for mobile/frontend use
   namespace :api do
     namespace :v1 do
+      get 'cars/index'
+      get 'cars/show'
       resources :events, only: [:index, :show]
       resources :cars, only: [:index, :show]
     end

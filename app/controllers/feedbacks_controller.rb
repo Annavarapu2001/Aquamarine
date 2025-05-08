@@ -9,14 +9,15 @@ class FeedbacksController < ApplicationController
  
   def create
     @feedback = current_user.feedbacks.build(feedback_params)
- 
+    load_eligible_events  # always load this, even on failure
+  
     if @feedback.save
       redirect_to root_path, notice: "Thank you for your feedback!"
     else
-      @purchases = current_user.purchases
       render :new, status: :unprocessable_entity
     end
   end
+  
  
   def edit
     unless @feedback.user == current_user
