@@ -2,19 +2,21 @@
 #
 # Table name: events
 #
-#  id               :bigint           not null, primary key
-#  approved_at      :datetime
-#  date             :date
-#  description      :text
-#  location         :string
-#  rejection_reason :text
-#  status           :integer
-#  title            :string
-#  voting_closed    :boolean
-#  created_at       :datetime         not null
-#  updated_at       :datetime         not null
-#  user_id          :bigint           not null
-#  winning_car_id   :bigint
+#  id                    :bigint           not null, primary key
+#  approved_at           :datetime
+#  date                  :date
+#  deadline              :date
+#  description           :text
+#  location              :string
+#  registration_deadline :date
+#  rejection_reason      :text
+#  status                :integer
+#  title                 :string
+#  voting_closed         :boolean
+#  created_at            :datetime         not null
+#  updated_at            :datetime         not null
+#  user_id               :bigint           not null
+#  winning_car_id        :bigint
 #
 # Indexes
 #

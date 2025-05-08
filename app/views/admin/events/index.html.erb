@@ -18,7 +18,11 @@
               <%= form.submit "Reject", class: "btn btn-danger btn-sm" %>
             <% end %>
 
-            <%= button_to "Approve", approve_admin_event_path(event), method: :patch, class: "btn btn-success btn-sm" %>
+            <%= form_with url: approve_admin_event_path(event), method: :patch, local: true, class: "d-flex flex-wrap gap-2" do |form| %>
+              <%= form.date_field :registration_deadline, class: "form-control form-control-sm", required: true %>
+              <%= form.submit "Approve", class: "btn btn-success btn-sm" %>
+            <% end %>
+            
           </div>
         </div>
       </div>

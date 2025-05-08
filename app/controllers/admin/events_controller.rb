@@ -10,9 +10,14 @@ class Admin::EventsController < ApplicationController
  
   def approve
     event = Event.find(params[:id])
-    event.update(status: :approved)
-    redirect_to admin_events_path, notice: "Event approved."
+    deadline = params[:registration_deadline]
+    if deadline.present? && event.update(status: :approved, registration_deadline: deadline)
+      redirect_to admin_events_path, notice: "Event approved with deadline set."
+    else
+      redirect_to admin_events_path, alert: "Approval failed. Please check deadline."
+    end
   end
+  
  
   def reject
     event = Event.find(params[:id])
