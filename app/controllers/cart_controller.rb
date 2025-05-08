@@ -28,19 +28,26 @@ class CartController < ApplicationController
  
   def update_quantity
     @cart = current_user.cart
-    cart_item = @cart.cart_items.find_by(car_id: params[:car_id])
- 
+    @car = Car.find(params[:car_id])
+    cart_item = @cart.cart_items.find_by(car_id: @car.id)
+    requested_quantity = params[:quantity].to_i
+  
     if cart_item
-      new_quantity = params[:quantity].to_i
-      if new_quantity > 0
-        cart_item.update(quantity: new_quantity)
+      if requested_quantity > @car.quantity
+        cart_item.update(quantity: @car.quantity)
+        flash[:alert] = "Only #{@car.quantity} in stock. Quantity adjusted."
       else
-        cart_item.destroy
+        cart_item.update(quantity: requested_quantity)
+        flash[:notice] = "Quantity updated."
       end
+    else
+      flash[:alert] = "Item not found."
     end
- 
+  
     redirect_to cart_path
   end
+  
+   
   def clear_cart
     cart = current_user.cart
     cart.cart_items.destroy_all

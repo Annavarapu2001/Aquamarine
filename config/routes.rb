@@ -11,8 +11,9 @@ Rails.application.routes.draw do
   
   # 🛒 Public Resources
   resources :cars, only: [:index, :show] do
-    resources :comments  # 📝 Reviews on cars (properly nested)
+    resources :comments, only: [:create, :edit, :update, :destroy]
   end
+  
  
   # 🎉 Events
   resources :events, only: [:index, :new, :create, :show] do

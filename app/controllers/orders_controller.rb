@@ -14,26 +14,28 @@ class OrdersController < ApplicationController
   def create
     @order = current_user.orders.new(order_params.except(:total_amount))
     cart = current_user.cart
- 
+  
     if cart
       @order.total_amount = cart.cart_items.includes(:car).sum { |item| item.car.price * item.quantity }
     end
- 
+  
+    # 🔒 Check stock for every car in cart
+    insufficient_item = cart.cart_items.detect { |item| item.quantity > item.car.quantity }
+  
+    if insufficient_item
+      flash[:alert] = "Only #{insufficient_item.car.quantity} left for #{insufficient_item.car.make} #{insufficient_item.car.model}. Please update your cart."
+      redirect_to cart_path and return
+    end
+  
     if @order.save
       cart.cart_items.each do |item|
-        # ✅ Create an order item
         @order.order_items.create(car: item.car, quantity: item.quantity)
- 
-        # ✅ Reduce available stock
         item.car.decrement!(:quantity, item.quantity)
- 
-        # ✅ Optional: mark car as purchased by user
         item.car.update(purchased: true, user_id: current_user.id)
       end
- 
-      # ✅ Clear the cart after order is placed
+        
       cart.cart_items.destroy_all
- 
+  
       flash[:notice] = "Order placed successfully!"
       redirect_to order_history_path
     else
@@ -41,6 +43,7 @@ class OrdersController < ApplicationController
       render :checkout
     end
   end
+  
  
   def history
     @orders = current_user.orders.includes(order_items: :car)

@@ -24,8 +24,7 @@
               <p><strong>Your Comment:</strong> <%= existing.content %></p>
               <div class="d-flex gap-2">
                 <%= link_to "Edit", main_app.edit_car_comment_path(car, existing), class: "btn btn-sm btn-outline-primary" %>
-                <%= link_to "Delete", main_app.car_comment_path(car, existing), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-outline-danger" %>
-              </div>
+               </div>
             <% else %>
               <%= form_with model: [car, Comment.new], local: true do |f| %>
                 <div class="row g-2 align-items-end mt-2">
