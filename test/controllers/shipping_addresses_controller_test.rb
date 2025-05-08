@@ -9,17 +9,15 @@ class ShippingAddressesControllerTest < ActionDispatch::IntegrationTest
   test "should create shipping address" do
     assert_difference("ShippingAddress.count") do
       post shipping_addresses_url, params: {
-  shipping_address: {
-    user_id: users(:one).id,
-    name: "Test",
-    address: "123 Road",
-    city: "Testville",
-    state: "CA",
-    zip: "12345",
-    country: "USA"
-  }
-}
-end
-    assert_response :redirect
+        shipping_address: {
+          street: "123 Main St",
+          city: "Memphis",
+          zipCode: "38152",
+          country: "USA"
+        }
+      }
+    end
+
+    assert_redirected_to shipping_addresses_path
   end
 end
