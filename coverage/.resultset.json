@@ -1745,7 +1745,7 @@
   },
   "Minitest": {
     "coverage": {
-      "/home/mani/workspace/p4/app/models/user.rb": {
+      "/home/akash/workspace/aquamarine/app/models/user.rb": {
         "lines": [
           null,
           null,
@@ -1797,7 +1797,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/application_record.rb": {
+      "/home/akash/workspace/aquamarine/app/models/application_record.rb": {
         "lines": [
           null,
           null,
@@ -1806,52 +1806,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/car.rb": {
-        "lines": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/models/cart_item.rb": {
+      "/home/akash/workspace/aquamarine/app/models/car.rb": {
         "lines": [
           null,
           null,
@@ -1874,13 +1829,58 @@
           null,
           null,
           null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
           1,
           1,
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/cart.rb": {
+      "/home/akash/workspace/aquamarine/app/models/cart_item.rb": {
+        "lines": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          1,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/models/cart.rb": {
         "lines": [
           null,
           null,
@@ -1906,7 +1906,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/comment.rb": {
+      "/home/akash/workspace/aquamarine/app/models/comment.rb": {
         "lines": [
           null,
           null,
@@ -1951,7 +1951,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/event.rb": {
+      "/home/akash/workspace/aquamarine/app/models/event.rb": {
         "lines": [
           null,
           null,
@@ -1997,7 +1997,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/feedback.rb": {
+      "/home/akash/workspace/aquamarine/app/models/feedback.rb": {
         "lines": [
           null,
           null,
@@ -2031,7 +2031,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/order_item.rb": {
+      "/home/akash/workspace/aquamarine/app/models/order_item.rb": {
         "lines": [
           null,
           null,
@@ -2060,7 +2060,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/order.rb": {
+      "/home/akash/workspace/aquamarine/app/models/order.rb": {
         "lines": [
           null,
           null,
@@ -2107,108 +2107,8 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/payment_method.rb": {
+      "/home/akash/workspace/aquamarine/app/models/payment_method.rb": {
         "lines": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
-          1,
-          1,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/models/purchase.rb": {
-        "lines": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
-          1,
-          1,
-          1,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/models/rating.rb": {
-        "lines": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
-          1,
-          1,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/models/registration.rb": {
-        "lines": [
-          null,
           null,
           null,
           null,
@@ -2238,7 +2138,107 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/shipping_address.rb": {
+      "/home/akash/workspace/aquamarine/app/models/purchase.rb": {
+        "lines": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
+          1,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/models/rating.rb": {
+        "lines": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/models/registration.rb": {
+        "lines": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/models/shipping_address.rb": {
         "lines": [
           null,
           null,
@@ -2278,7 +2278,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/vote.rb": {
+      "/home/akash/workspace/aquamarine/app/models/vote.rb": {
         "lines": [
           null,
           null,
@@ -2317,16 +2317,16 @@
           1,
           1,
           null,
+          1,
           1,
           0,
-          0,
           null,
           null,
           null,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/wishlist_item.rb": {
+      "/home/akash/workspace/aquamarine/app/models/wishlist_item.rb": {
         "lines": [
           null,
           null,
@@ -2354,7 +2354,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/models/wishlist.rb": {
+      "/home/akash/workspace/aquamarine/app/models/wishlist.rb": {
         "lines": [
           null,
           null,
@@ -2384,7 +2384,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/controllers/application_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/application_controller.rb": {
         "lines": [
           1,
           1,
@@ -2419,7 +2419,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/application_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/application_helper.rb": {
         "lines": [
           null,
           null,
@@ -2446,143 +2446,214 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/admin/cars_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/admin/cars_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/admin/dashboard_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/admin/dashboard_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/admin/events_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/admin/events_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/admin/orders_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/admin/orders_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/api/v1/cars_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/api/v1/cars_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/api/v1/events_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/api/v1/events_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/cars_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/cars_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/cart_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/cart_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/cart_items_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/cart_items_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/comments_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/comments_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/event_results_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/event_results_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/events_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/events_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/feedbacks_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/feedbacks_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/orders_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/orders_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/payments_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/payments_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/registrations_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/registrations_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/reminders_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/reminders_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/shipping_addresses_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/shipping_addresses_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/users_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/users_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/votes_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/votes_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/wishlist_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/wishlist_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/helpers/wishlist_items_helper.rb": {
+      "/home/akash/workspace/aquamarine/app/helpers/wishlist_items_helper.rb": {
         "lines": [
           1,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/controllers/payment_methods_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/orders_controller.rb": {
+        "lines": [
+          1,
+          1,
+          null,
+          1,
+          1,
+          1,
+          null,
+          1,
+          2,
+          1,
+          null,
+          null,
+          null,
+          1,
+          1,
+          1,
+          null,
+          1,
+          2,
+          null,
+          null,
+          null,
+          2,
+          null,
+          1,
+          0,
+          0,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
+          1,
+          null,
+          null,
+          1,
+          null,
+          1,
+          1,
+          null,
+          0,
+          0,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          null,
+          null,
+          1,
+          null,
+          1,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/controllers/registrations_controller.rb": {
         "lines": [
           1,
           1,
           1,
+          null,
+          1,
+          0,
           null,
           null,
           1,
@@ -2593,17 +2664,29 @@
           0,
           null,
           null,
+          1,
+          0,
+          0,
+          0,
+          0,
+          null,
+          0,
           null,
           null,
           1,
           null,
+          1,
+          1,
+          null,
+          null,
+          1,
           1,
           1,
           null,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/controllers/feedbacks_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/feedbacks_controller.rb": {
         "lines": [
           1,
           1,
@@ -2670,209 +2753,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/controllers/orders_controller.rb": {
-        "lines": [
-          1,
-          1,
-          null,
-          1,
-          1,
-          1,
-          null,
-          1,
-          2,
-          1,
-          null,
-          null,
-          null,
-          1,
-          1,
-          1,
-          null,
-          1,
-          2,
-          null,
-          null,
-          1,
-          1,
-          null,
-          1,
-          null,
-          null,
-          1,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          1,
-          null,
-          1,
-          1,
-          null,
-          0,
-          0,
-          null,
-          null,
-          null,
-          1,
-          1,
-          null,
-          null,
-          1,
-          null,
-          1,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/controllers/api/v1/cars_controller.rb": {
-        "lines": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          null,
-          null,
-          1,
-          1,
-          1,
-          null,
-          null,
-          null,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/controllers/votes_controller.rb": {
-        "lines": [
-          1,
-          1,
-          null,
-          1,
-          1,
-          1,
-          null,
-          1,
-          0,
-          null,
-          0,
-          null,
-          0,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
-          1,
-          null,
-          null,
-          1,
-          1,
-          1,
-          null,
-          null,
-          null,
-          0,
-          0,
-          0,
-          null,
-          null,
-          null,
-          0,
-          null,
-          0,
-          0,
-          0,
-          null,
-          null,
-          0,
-          null,
-          null,
-          null,
-          null,
-          null,
-          0,
-          0,
-          null,
-          0,
-          0,
-          null,
-          null,
-          null,
-          1,
-          null,
-          1,
-          2,
-          null,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/controllers/cart_controller.rb": {
-        "lines": [
-          1,
-          1,
-          null,
-          1,
-          1,
-          1,
-          2,
-          null,
-          null,
-          1,
-          1,
-          1,
-          null,
-          1,
-          1,
-          1,
-          null,
-          1,
-          null,
-          null,
-          1,
-          1,
-          1,
-          1,
-          null,
-          1,
-          null,
-          null,
-          1,
-          1,
-          1,
-          null,
-          1,
-          1,
-          1,
-          1,
-          null,
-          0,
-          null,
-          null,
-          null,
-          1,
-          null,
-          1,
-          0,
-          0,
-          0,
-          null,
-          null,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/controllers/wishlist_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/wishlist_controller.rb": {
         "lines": [
           1,
           1,
@@ -2921,24 +2802,49 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/controllers/admin/dashboard_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/shipping_addresses_controller.rb": {
         "lines": [
           1,
           1,
           1,
           null,
           1,
+          0,
+          null,
+          null,
+          1,
+          0,
+          null,
+          null,
           1,
           1,
           1,
           1,
           null,
-          1,
-          1,
+          0,
           null,
           null,
           null,
           1,
+          null,
+          1,
+          0,
+          0,
+          null,
+          0,
+          null,
+          null,
+          null,
+          1,
+          0,
+          0,
+          null,
+          null,
+          1,
+          null,
+          1,
+          0,
+          null,
           null,
           1,
           1,
@@ -2946,17 +2852,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/controllers/users_controller.rb": {
-        "lines": [
-          1,
-          1,
-          1,
-          1,
-          null,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/controllers/admin/feedbacks_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/admin/orders_controller.rb": {
         "lines": [
           1,
           1,
@@ -2964,54 +2860,76 @@
           null,
           1,
           1,
+          1,
           null,
           null,
-          1,
-          1,
-          1,
-          1,
+          null,
           null,
           1,
           null,
           1,
-          2,
+          1,
+          0,
           null,
           null,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/controllers/comments_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/votes_controller.rb": {
         "lines": [
           1,
           1,
-          1,
-          1,
-          1,
           null,
           1,
           1,
           1,
-          0,
-          null,
-          1,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
           null,
           1,
           0,
+          null,
           0,
           null,
           0,
           null,
           null,
           null,
+          null,
           1,
           1,
           1,
+          null,
+          null,
+          1,
+          0,
+          0,
+          null,
+          null,
+          null,
+          1,
+          0,
+          0,
+          null,
+          null,
+          null,
+          1,
+          null,
+          1,
+          0,
+          0,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          null,
+          0,
+          0,
+          null,
           null,
           null,
           1,
@@ -3019,183 +2937,10 @@
           1,
           2,
           null,
-          null,
-          1,
-          1,
-          1,
-          null,
-          null,
-          1,
-          2,
-          2,
-          0,
-          null,
-          null,
-          null,
-          1,
-          1,
-          null,
           null
         ]
       },
-      "/home/mani/workspace/p4/app/controllers/admin/cars_controller.rb": {
-        "lines": [
-          1,
-          1,
-          1,
-          null,
-          1,
-          1,
-          null,
-          null,
-          1,
-          0,
-          null,
-          null,
-          1,
-          0,
-          0,
-          0,
-          null,
-          0,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          1,
-          null,
-          null,
-          1,
-          1,
-          1,
-          null,
-          0,
-          null,
-          null,
-          null,
-          1,
-          0,
-          0,
-          null,
-          null,
-          1,
-          0,
-          0,
-          null,
-          0,
-          null,
-          null,
-          null,
-          1,
-          null,
-          1,
-          1,
-          null,
-          null,
-          1,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/controllers/api/v1/events_controller.rb": {
-        "lines": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          null,
-          null,
-          1,
-          1,
-          1,
-          null,
-          null,
-          null,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/controllers/admin/orders_controller.rb": {
-        "lines": [
-          1,
-          1,
-          1,
-          null,
-          1,
-          1,
-          1,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          1,
-          1,
-          0,
-          null,
-          null,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/controllers/shipping_addresses_controller.rb": {
-        "lines": [
-          1,
-          1,
-          1,
-          null,
-          1,
-          0,
-          null,
-          null,
-          1,
-          0,
-          null,
-          null,
-          1,
-          1,
-          1,
-          1,
-          null,
-          0,
-          null,
-          null,
-          null,
-          1,
-          null,
-          1,
-          0,
-          0,
-          null,
-          0,
-          null,
-          null,
-          null,
-          1,
-          0,
-          0,
-          null,
-          null,
-          1,
-          null,
-          1,
-          0,
-          null,
-          null,
-          1,
-          1,
-          null,
-          null
-        ]
-      },
-      "/home/mani/workspace/p4/app/controllers/admin/events_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/admin/events_controller.rb": {
         "lines": [
           1,
           1,
@@ -3259,7 +3004,7 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/controllers/event_results_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/users_controller.rb": {
         "lines": [
           1,
           1,
@@ -3269,26 +3014,141 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/controllers/registrations_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/comments_controller.rb": {
+        "lines": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          null,
+          1,
+          1,
+          1,
+          0,
+          null,
+          1,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          1,
+          0,
+          0,
+          null,
+          0,
+          null,
+          null,
+          null,
+          1,
+          1,
+          1,
+          null,
+          null,
+          1,
+          null,
+          1,
+          2,
+          null,
+          null,
+          1,
+          1,
+          1,
+          null,
+          null,
+          1,
+          2,
+          2,
+          0,
+          null,
+          null,
+          null,
+          1,
+          1,
+          null,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/controllers/api/v1/events_controller.rb": {
+        "lines": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          null,
+          null,
+          1,
+          1,
+          1,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/controllers/api/v1/cars_controller.rb": {
+        "lines": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          null,
+          null,
+          1,
+          1,
+          1,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/controllers/admin/dashboard_controller.rb": {
         "lines": [
           1,
           1,
           1,
           null,
           1,
+          1,
+          1,
+          1,
+          1,
+          null,
+          1,
+          1,
+          null,
+          null,
+          null,
+          1,
+          null,
+          1,
+          1,
+          null,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/controllers/admin/cars_controller.rb": {
+        "lines": [
+          1,
+          1,
+          1,
+          null,
+          1,
+          1,
+          null,
+          null,
+          1,
           0,
           null,
           null,
           1,
-          1,
-          1,
-          1,
-          null,
-          0,
-          null,
-          null,
-          1,
-          0,
           0,
           0,
           0,
@@ -3296,12 +3156,52 @@
           0,
           null,
           null,
+          null,
+          1,
+          null,
+          null,
+          1,
+          null,
+          null,
+          1,
+          1,
+          1,
+          null,
+          0,
+          null,
+          null,
+          null,
+          1,
+          0,
+          0,
+          null,
+          null,
+          1,
+          0,
+          0,
+          null,
+          0,
+          null,
+          null,
+          null,
           1,
           null,
           1,
           1,
           null,
           null,
+          1,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/controllers/event_results_controller.rb": {
+        "lines": [
+          1,
           1,
           1,
           1,
@@ -3309,7 +3209,117 @@
           null
         ]
       },
-      "/home/mani/workspace/p4/app/channels/application_cable/channel.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/cart_controller.rb": {
+        "lines": [
+          1,
+          1,
+          null,
+          1,
+          1,
+          1,
+          2,
+          null,
+          null,
+          1,
+          1,
+          1,
+          null,
+          1,
+          1,
+          1,
+          null,
+          1,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
+          null,
+          1,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
+          1,
+          null,
+          1,
+          1,
+          0,
+          0,
+          null,
+          1,
+          1,
+          null,
+          null,
+          0,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          1,
+          0,
+          0,
+          0,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/controllers/payment_methods_controller.rb": {
+        "lines": [
+          1,
+          1,
+          1,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
+          null,
+          0,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          1,
+          1,
+          null,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/controllers/admin/feedbacks_controller.rb": {
+        "lines": [
+          1,
+          1,
+          1,
+          null,
+          1,
+          1,
+          null,
+          null,
+          1,
+          1,
+          1,
+          1,
+          null,
+          1,
+          null,
+          1,
+          2,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/akash/workspace/aquamarine/app/channels/application_cable/channel.rb": {
         "lines": [
           null,
           null,
@@ -3320,7 +3330,7 @@
         ],
         "branches": {}
       },
-      "/home/mani/workspace/p4/app/channels/application_cable/connection.rb": {
+      "/home/akash/workspace/aquamarine/app/channels/application_cable/connection.rb": {
         "lines": [
           null,
           null,
@@ -3331,7 +3341,7 @@
         ],
         "branches": {}
       },
-      "/home/mani/workspace/p4/app/controllers/cars_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/cars_controller.rb": {
         "lines": [
           null,
           0,
@@ -3382,7 +3392,7 @@
         ],
         "branches": {}
       },
-      "/home/mani/workspace/p4/app/controllers/events_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/events_controller.rb": {
         "lines": [
           0,
           0,
@@ -3405,14 +3415,11 @@
           0,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           null,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -3425,7 +3432,7 @@
         ],
         "branches": {}
       },
-      "/home/mani/workspace/p4/app/controllers/reminders_controller.rb": {
+      "/home/akash/workspace/aquamarine/app/controllers/reminders_controller.rb": {
         "lines": [
           0,
           0,
@@ -3434,7 +3441,7 @@
         ],
         "branches": {}
       },
-      "/home/mani/workspace/p4/app/jobs/application_job.rb": {
+      "/home/akash/workspace/aquamarine/app/jobs/application_job.rb": {
         "lines": [
           null,
           null,
@@ -3448,7 +3455,7 @@
         ],
         "branches": {}
       },
-      "/home/mani/workspace/p4/app/jobs/event_reminder_job.rb": {
+      "/home/akash/workspace/aquamarine/app/jobs/event_reminder_job.rb": {
         "lines": [
           0,
           0,
@@ -3460,7 +3467,7 @@
         ],
         "branches": {}
       },
-      "/home/mani/workspace/p4/app/mailers/application_mailer.rb": {
+      "/home/akash/workspace/aquamarine/app/mailers/application_mailer.rb": {
         "lines": [
           null,
           null,
@@ -3472,7 +3479,7 @@
         "branches": {}
       }
     },
-    "timestamp": 1746727819
+    "timestamp": 1746740171
   },
   "Unit Tests": {
     "coverage": {
