@@ -13,6 +13,7 @@ class FeedbacksController < ApplicationController
     if @feedback.save
       redirect_to root_path, notice: "Thank you for your feedback!"
     else
+      @purchases = current_user.purchases
       render :new, status: :unprocessable_entity
     end
   end

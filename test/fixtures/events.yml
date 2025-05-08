@@ -44,3 +44,10 @@ two:
   status: 1
   user: two
 
+pending_event:
+  title: "Pending Test Event"
+  description: "To be approved"
+  location: "Test City"
+  date: 2025-05-10
+  status: 0  # assuming 0 is 'pending'
+  user: one

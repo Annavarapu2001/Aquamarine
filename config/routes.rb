@@ -21,7 +21,7 @@ Rails.application.routes.draw do
       get :completed         # completed_events_path
     end
   end
- 
+  resources :payment_methods, only: [:new, :create]
   # ✅ Unnested Feedbacks
   resources :feedbacks, only: [:new, :create, :edit, :update, :destroy]
  

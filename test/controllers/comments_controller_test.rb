@@ -1,20 +1,25 @@
-require 'rails_helper'
+require "test_helper"
 
-RSpec.describe CommentsController, type: :controller do
-  let(:user) { create(:user) }
-  before { sign_in user }
-
-  describe "POST #create" do
-    it "creates a new resource" do
-      post :create, params: {{ resource: {{ name: "Test" }} }}
-      expect(response).to be_redirect
-    end
+class CommentsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @user = users(:one)
+    @car = cars(:one)
+    @comment = comments(:one)  # Ensure this exists in fixtures
+    sign_in_as(@user)
   end
 
-  describe "DELETE #destroy" do
-    it "deletes a resource" do
-      delete :destroy, params: {{ id: 1 }}
-      expect(response).to be_redirect
-    end
+  test "should create comment" do
+    post car_comments_url(@car), params: {
+      comment: {
+        content: "Nice car!",
+        user_id: @user.id
+      }
+    }
+    assert_response :redirect
+  end
+
+  test "should destroy comment" do
+    delete car_comment_url(@car, @comment)
+    assert_response :redirect
   end
 end

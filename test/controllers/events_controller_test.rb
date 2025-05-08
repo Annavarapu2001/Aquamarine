@@ -1,27 +1,18 @@
-require 'rails_helper'
 
-RSpec.describe EventsController, type: :controller do
-  let(:user) { create(:user) }
-  before { sign_in user }
+require "test_helper"
 
-  describe "GET #index" do
-    it "returns a success response" do
-      get :index
-      expect(response).to be_successful
-    end
+class Api::V1::EventsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @event = events(:one)
   end
 
-  describe "GET #show" do
-    it "returns a success response" do
-      get :show, params: {{ id: 1 }}
-      expect(response).to be_successful
-    end
+  test "should get index" do
+    get api_v1_events_url
+    assert_response :success
   end
 
-  describe "POST #create" do
-    it "creates a new resource" do
-      post :create, params: {{ resource: {{ name: "Test" }} }}
-      expect(response).to be_redirect
-    end
+  test "should show event" do
+    get api_v1_event_url(@event)
+    assert_response :success
   end
 end

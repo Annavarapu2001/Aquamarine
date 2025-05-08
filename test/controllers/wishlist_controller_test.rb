@@ -1,21 +1,19 @@
-require 'rails_helper'
+require "test_helper"
 
-RSpec.describe WishlistController, type: :controller do
-  let(:user) { create(:user) }
-  before { sign_in user }
-
-  describe "GET #index" do
-    it "returns a success response" do
-      get :index
-      expect(response).to be_successful
-    end
+class WishlistControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @user = users(:one)
+    @car = cars(:one)
+    sign_in_as(@user)
   end
 
-  describe "DELETE #destroy" do
-    it "deletes a resource" do
-      delete :destroy, params: {{ id: 1 }}
-      expect(response).to be_redirect
-    end
+  test "should get index" do
+    get wishlist_url
+    assert_response :success
+  end
+
+  test "should remove item from wishlist" do
+    delete remove_item_wishlist_url, params: { car_id: @car.id }
+    assert_response :redirect
   end
 end
-

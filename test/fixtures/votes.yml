@@ -28,8 +28,15 @@
 #
 one:
   user: one
-  registration: one
- 
+  registration_id: <%= ActiveRecord::FixtureSet.identify(:one, :registrations) %>
+  car: one
+  event: one
+
 two:
   user: two
-  registration: two
+  registration_id: <%= ActiveRecord::FixtureSet.identify(:two, :registrations) %>
+  car: two
+  event: two
+
+
+

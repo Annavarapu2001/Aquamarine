@@ -11,3 +11,9 @@ class Admin::DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 end
+
+def index
+  respond_to do |format|
+    format.html { render :index }
+  end
+end

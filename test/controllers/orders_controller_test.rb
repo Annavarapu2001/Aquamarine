@@ -1,20 +1,30 @@
-require 'rails_helper'
+require "test_helper"
 
-RSpec.describe OrdersController, type: :controller do
-  let(:user) { create(:user) }
-  before { sign_in user }
-
-  describe "GET #index" do
-    it "returns a success response" do
-      get :index
-      expect(response).to be_successful
-    end
+class OrdersControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @user = users(:one)
+    sign_in_as(@user)
   end
 
-  describe "GET #show" do
-    it "returns a success response" do
-      get :show, params: {{ id: 1 }}
-      expect(response).to be_successful
+  test "should get checkout" do
+    get checkout_url
+    assert_response :success
+  end
+
+  test "should get order history" do
+    get order_history_url
+    assert_response :success
+  end
+
+  test "should create order" do
+    assert_difference("Order.count") do
+      post orders_url, params: {
+        order: {
+          total_amount: 100.00,
+          user_id: @user.id
+        }
+      }
     end
+    assert_response :redirect
   end
 end

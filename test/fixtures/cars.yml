@@ -28,30 +28,31 @@
 #
 #  fk_rails_...  (user_id => users.id)
 #
-one:
-  make: MyString
-  model: MyString
-  year: 1
-  range: 1.5
-  ceiling: 1.5
-  payload: 1.5
-  price: 1.5
-  images: MyText
- 
+# test/fixtures/cars.yml
+
 one:
   make: "Ford"
   model: "Mustang"
   year: 2020
+  range: 250.0
+  ceiling: 12000.0
+  payload: 500.0
   price: 30000
- 
- 
+  quantity: 5
+  images: "mustang.jpg"
+  purchased: false
+  user: one
+
 two:
-  make: MyString
-  model: MyString
-  year: 1
-  range: 1.5
-  ceiling: 1.5
-  payload: 1.5
-  price: 1.5
-  images: MyText
+  make: "Tesla"
+  model: "Model S"
+  year: 2022
+  range: 370.0
+  ceiling: 15000.0
+  payload: 600.0
+  price: 75000
+  quantity: 2
+  images: "model_s.jpg"
+  purchased: true
+  user: one
 
