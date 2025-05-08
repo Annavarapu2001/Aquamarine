@@ -10,6 +10,7 @@
         <p class="card-text"><%= event.description %></p>
         <p class="card-text text-muted">
           <strong>Date:</strong> <%= event.date.strftime('%B %d, %Y') %> |
+          <strong>Registration Deadline:</strong> <%= event.registration_deadline.strftime('%B %d, %Y') if event.registration_deadline %>
           <strong>Location:</strong> <%= event.location %>
         </p>
         <%= link_to "View Details", event_path(event), class: "btn btn-outline-primary btn-sm mt-2" %>

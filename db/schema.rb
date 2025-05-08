@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_05_07_014546) do
+ActiveRecord::Schema[7.1].define(version: 2025_05_08_211025) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -101,6 +101,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_07_014546) do
     t.datetime "approved_at"
     t.boolean "voting_closed"
     t.bigint "winning_car_id"
+    t.date "deadline"
+    t.date "registration_deadline"
     t.index ["user_id"], name: "index_events_on_user_id"
     t.index ["winning_car_id"], name: "index_events_on_winning_car_id"
   end
