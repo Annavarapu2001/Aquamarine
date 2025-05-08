@@ -1,0 +1,20 @@
+<h1>Car Sales Summary</h1>
+ 
+<p><strong>Total Cars Sold:</strong> <%= @total_cars_sold %></p>
+ 
+<table class="table">
+  <thead>
+    <tr>
+      <th>Car Name</th>
+      <th>Total Quantity Sold</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @cars_sold.each do |car| %>
+      <tr>
+        <td><%= car.make %></td>
+        <td><%= car.total_quantity_sold %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

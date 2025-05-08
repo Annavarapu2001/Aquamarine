@@ -19,7 +19,9 @@ class EventsController < ApplicationController
       render :new
     end
   end
- 
+  def completed
+    @completed_events = Event.where(voting_closed: true).includes(:winning_car, :feedbacks => :user).order(date: :desc)
+  end
   def show
     @event = Event.find(params[:id])
     @registrations = @event.registrations.includes(:car, :user)

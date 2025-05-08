@@ -27,6 +27,7 @@
 
             <% if user_signed_in? && reg.user_id == current_user.id %>
               <%= button_to "Unregister", registration_path(reg), method: :delete, data: { confirm: "Are you sure you want to unregister?" }, class: "btn btn-sm btn-outline-danger" %>
+
             <% end %>
           </li>
         <% end %>
