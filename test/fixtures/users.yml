@@ -24,9 +24,21 @@
 #  index_users_on_email                 (email) UNIQUE
 #  index_users_on_reset_password_token  (reset_password_token) UNIQUE
 #
-one: {}
-# column: value
-#
-two: {}
-# column: value
+one:
+  email: user@example.com
+  username: regular_user
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  admin: false
+
+two:
+  email: user2@example.com
+  username: another_user
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  admin: false
+
+admin:
+  email: admin@example.com
+  username: admin_user
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  admin: true
 

@@ -117,6 +117,5 @@ gem 'erb_lint', require: false, group: %i[development test]
 gem 'htmlbeautifier', require: false, group: %i[development test]
 
 gem "sidekiq", "~> 8.0"
-group :development, :test do
-  gem 'rspec-rails'
-end
+
+gem 'simplecov', require: false, group: :test

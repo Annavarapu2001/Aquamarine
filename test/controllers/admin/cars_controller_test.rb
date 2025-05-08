@@ -2,8 +2,8 @@ require "test_helper"
 
 class Admin::CarsControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @admin = users(:admin)  # Ensure 'admin' user exists in users.yml
-    sign_in @admin          # Requires Devise::Test::IntegrationHelpers
+    @admin = users(:admin)  # Ensure this exists in users.yml
+    sign_in_as(@admin)      # Use your existing helper
   end
 
   test "should get index" do

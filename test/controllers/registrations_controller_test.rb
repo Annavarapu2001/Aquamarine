@@ -1,13 +1,22 @@
-require 'rails_helper'
+require "test_helper"
 
-RSpec.describe RegistrationsController, type: :controller do
-  let(:user) { create(:user) }
-  before { sign_in user }
+class RegistrationsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @user = users(:one)
+    @event = events(:one)
+    sign_in_as(@user)
+  end
 
-  describe "POST #create" do
-    it "creates a new resource" do
-      post :create, params: {{ resource: {{ name: "Test" }} }}
-      expect(response).to be_redirect
+  test "should create registration" do
+    assert_difference("Registration.count") do
+      post registrations_url, params: {
+  registration: {
+    user_id: users(:one).id,
+    car_id: cars(:one).id,
+    event_id: events(:one).id
+  }
+}
     end
+    assert_response :redirect
   end
 end

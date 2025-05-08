@@ -1,13 +1,13 @@
-require 'rails_helper'
+require "test_helper"
 
-RSpec.describe EventResultsController, type: :controller do
-  let(:user) { create(:user) }
-  before { sign_in user }
+class EventResultsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @user = users(:one)
+    sign_in_as(@user)
+  end
 
-  describe "GET #index" do
-    it "returns a success response" do
-      get :index
-      expect(response).to be_successful
-    end
+  test "should get index" do
+    get event_results_url
+    assert_response :success
   end
 end

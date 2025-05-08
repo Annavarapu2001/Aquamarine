@@ -1,20 +1,17 @@
-require 'rails_helper'
+require "test_helper"
 
-RSpec.describe CarsController, type: :controller do
-  let(:user) { create(:user) }
-  before { sign_in user }
-
-  describe "GET #index" do
-    it "returns a success response" do
-      get :index
-      expect(response).to be_successful
-    end
+class Api::V1::CarsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @car = cars(:one)
   end
 
-  describe "GET #show" do
-    it "returns a success response" do
-      get :show, params: {{ id: 1 }}
-      expect(response).to be_successful
-    end
+  test "should get index" do
+    get api_v1_cars_url
+    assert_response :success
+  end
+
+  test "should show car" do
+    get api_v1_car_url(@car)
+    assert_response :success
   end
 end

@@ -1,13 +1,13 @@
-require 'rails_helper'
+require "test_helper"
 
-RSpec.describe UsersController, type: :controller do
-  let(:user) { create(:user) }
-  before { sign_in user }
+class UsersControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @user = users(:one)
+    sign_in_as(@user)
+  end
 
-  describe "GET #show" do
-    it "returns a success response" do
-      get :show, params: {{ id: 1 }}
-      expect(response).to be_successful
-    end
+  test "should show user" do
+    get user_url(@user)
+    assert_response :success
   end
 end
