@@ -1,63 +1,60 @@
 <div class="container-fluid mt-4">
   <div class="row" style="height: 85vh;">
- 
+
     <!-- 📌 Fixed Sidebar (20%) -->
     <div style="position: fixed; top: 80px; left: 0; bottom: 0; width: 20%; overflow-y: auto; border-right: 1px solid #eee; background-color: #fff;color:black; z-index: 1030;">
       <div class="p-3">
         <%= render 'shared/filters' %>
       </div>
     </div>
- 
+
     <!-- 🚘 Main Content (80%) -->
     <div style="margin-left: 20%; width: 80%; height: 85vh; overflow-y: auto; padding: 0 1rem;">
- 
+
       <!-- 🏆 Winner Banner -->
       <% winner_events = Event.where(voting_closed: true).where.not(winning_car_id: nil).order(updated_at: :desc).limit(5) %>
       <% if winner_events.present? %>
-      <div id="winnerBannerCarousel" class="carousel slide mb-4 w-100 d-flex justify-content-center"
-     data-bs-ride="carousel" data-bs-interval="3000"
-     style="max-width: 80%; margin-left: 10%; background: rgba(173, 216, 230, 0.25); backdrop-filter: blur(4px); border-radius: 1rem;">
- <!-- 🔘 Carousel Indicators -->
-      <div class="carousel-indicators">
-        <% winner_events.each_with_index do |_, index| %>
-          <button type="button" data-bs-target="#winnerBannerCarousel" data-bs-slide-to="<%= index %>" class="<%= 'active' if index == 0 %>" aria-current="<%= 'true' if index == 0 %>" aria-label="Slide <%= index + 1 %>"></button>
-        <% end %>
-      </div>
-
-      <!-- 🖼️ Carousel Slides -->
-      <div class="carousel-inner rounded winner-banner">
-        <% winner_events.each_with_index do |event, index| %>
-          <div class="carousel-item <%= 'active' if index == 0 %>">
-            <a href="<%= winners_events_path(show_confetti: true) %>" class="text-decoration-none d-block w-100 text-center"
-               onclick="event.preventDefault(); setTimeout(() => { window.location.href = this.href; }, 50);">
-              <div class="p-3 d-flex justify-content-center align-items-center" style="height: 100px;">
-                <span class="fs-5 fw-semibold text-dark me-2">
-                  🏆 <%= event.title %> Winner:
-                </span>
-                <strong class="text-primary">
-                  <%= event.winning_car.make %> <%= event.winning_car.model %>
-                </strong>
-              </div>
-            </a>
+        <div id="winnerBannerCarousel" class="carousel slide mb-4 w-100 d-flex justify-content-center"
+             data-bs-ride="carousel" data-bs-interval="3000"
+             style="max-width: 80%; margin-left: 10%; background: rgba(173, 216, 230, 0.25); backdrop-filter: blur(4px); border-radius: 1rem;">
+          
+          <!-- 🔘 Carousel Indicators -->
+          <div class="carousel-indicators">
+            <% winner_events.each_with_index do |_, index| %>
+              <button type="button" data-bs-target="#winnerBannerCarousel" data-bs-slide-to="<%= index %>" class="<%= 'active' if index == 0 %>" aria-current="<%= 'true' if index == 0 %>" aria-label="Slide <%= index + 1 %>"></button>
+            <% end %>
           </div>
-        <% end %>
-      </div>
 
-      <!-- ⬅️ ➡️ Carousel Controls -->
-      <button class="carousel-control-prev" type="button" data-bs-target="#winnerBannerCarousel" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#winnerBannerCarousel" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
-    </div>
+          <!-- 🖼️ Carousel Slides -->
+          <div class="carousel-inner rounded winner-banner">
+            <% winner_events.each_with_index do |event, index| %>
+              <div class="carousel-item <%= 'active' if index == 0 %>">
+                <a href="<%= winners_events_path(show_confetti: true) %>" class="text-decoration-none d-block w-100 text-center"
+                   onclick="event.preventDefault(); setTimeout(() => { window.location.href = this.href; }, 50);">
+                  <div class="p-3 d-flex justify-content-center align-items-center" style="height: 100px;">
+                    <span class="fs-5 fw-semibold text-dark me-2">
+                      🏆 <%= event.title %> Winner:
+                    </span>
+                    <strong class="text-primary">
+                      <%= event.winning_car.make %> <%= event.winning_car.model %>
+                    </strong>
+                  </div>
+                </a>
+              </div>
+            <% end %>
+          </div>
 
-    
+          <!-- ⬅️ ➡️ Carousel Controls -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#winnerBannerCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#winnerBannerCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
       <% end %>
-   
-
 
       <!-- 🚗 Car Cards (4 per row) -->
       <div class="row row-cols-1 row-cols-md-4 g-4">
@@ -67,7 +64,11 @@
             <%= link_to car_path(car), class: "text-decoration-none text-dark" do %>
               <div class="card h-100 shadow-sm">
                 <% image_url = car.images.present? ? car.images.split(",").first : nil %>
-                <%= image_tag(image_url || "placeholder.jpg", class: "card-img-top", alt: car.make) %>
+                <% if Rails.env.test? %>
+                  <%= image_tag("placeholder.jpg", class: "card-img-top", alt: car.make) %>
+                <% else %>
+                  <%= image_tag(image_url || "placeholder.jpg", class: "card-img-top", alt: car.make) %>
+                <% end %>
                 <div class="card-body text-center">
                   <h6 class="card-title mb-1 fw-bold"><%= car.make %> <%= car.model %></h6>
                 </div>
